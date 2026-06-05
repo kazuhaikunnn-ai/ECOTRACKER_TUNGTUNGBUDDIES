@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GreenSteps - Settings</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style> @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap'); body{font-family:Poppins, sans-serif}</style>
+    <style>
+      /* Dark-mode overrides (simple, broad strokes) */
+      .dark-mode { background-color: #071024; color: #e6eef6; }
+      .dark-mode aside { background-color: #072018 !important; color: #cfe8d0; }
+      .dark-mode .bg-white { background-color: #071021 !important; border-color: #13303a !important; color: #d1d5db; }
+      .dark-mode .text-gray-500 { color: #9ca3af !important; }
+      .dark-mode .border-gray-100 { border-color: rgba(255,255,255,0.06) !important; }
+
+      /* Animated preference toggle */
+      .pref-toggle{ display:inline-block; width:48px; height:26px; border-radius:9999px; background:#E5E7EB; position:relative; transition:background-color 220ms ease; }
+      .pref-toggle .knob{ position:absolute; left:3px; top:3px; width:20px; height:20px; border-radius:9999px; background:white; box-shadow:0 2px 6px rgba(0,0,0,0.12); transition:transform 220ms ease; }
+      .pref-toggle.on{ background:#2D8A4E; }
+      .pref-toggle.on .knob{ transform: translateX(22px); }
+    </style>
+</head>
+<body class="bg-[#F8FBF8]">
+  <div class="min-h-screen flex">
+    <aside class="w-64 bg-[#1E5E34] text-white p-6">
+      <div class="flex items-center space-x-3 mb-8">
+        <i class="fa-solid fa-recycle text-2xl text-emerald-400"></i>
+        <a href="dashboard.html" class="font-bold text-xl tracking-wider">GREENSTEPS</a>
+      </div>
+      <nav class="space-y-2">
+        <a href="dashboard.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-chart-pie w-5 text-lg"></i> <span>Dashboard</span>
+        </a>
+        <a href="habits.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-repeat w-5 text-lg"></i> <span>My Habits</span>
+        </a>
+        <a href="goals.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-bullseye w-5 text-lg"></i> <span>Goals</span>
+        </a>
+        <a href="calendar.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-calendar-days w-5 text-lg"></i> <span>Calendar</span>
+        </a>
+        <a href="ecoquiz.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-lightbulb w-5 text-lg"></i> <span>Eco Quiz</span>
+        </a>
+        <a href="progress.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-chart-line w-5 text-lg"></i> <span>Progress</span>
+        </a>
+        <a href="checklist.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-list-check w-5 text-lg"></i> <span>Checklist</span>
+        </a>
+        <a href="tips.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-quote-left w-5 text-lg"></i> <span>Tips</span>
+        </a>
+        <a href="profile.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-user w-5 text-lg"></i> <span>Profile</span>
+        </a>
+        <a href="settings.html" class="nav-link flex items-center space-x-3 bg-[#2D8A4E] text-white px-4 py-3 rounded-xl font-semibold transition-all shadow-sm">
+          <i class="fa-solid fa-gear w-5 text-lg"></i> <span>Settings</span>
+        </a>
+      </nav>
+      <div class="p-6">
+        <button id="logoutBtn" class="w-full flex items-center space-x-3 text-emerald-200 hover:text-white px-4 py-3 rounded-xl hover:bg-red-900/20 transition-all font-medium">
+          <i class="fa-solid fa-right-from-bracket text-lg"></i> <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="flex-1 p-10">
+      <header class="mb-6">
+        <h1 class="text-3xl md:text-4xl font-bold">Settings</h1>
+        <p class="text-base text-gray-600">Manage your preferences</p>
+      </header>
+
+      <div class="w-full">
+        <div class="bg-white p-8 md:p-10 rounded-3xl shadow-lg border border-gray-100 max-w-4xl mx-auto">
+          <h2 class="font-semibold mb-4">Account</h2>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-sm text-gray-500">Change Username</div>
+                <div id="acctName" class="font-semibold text-lg">-</div>
+              </div>
+              <button id="changeNameBtn" class="px-4 py-2 rounded bg-[#2D8A4E] text-white text-base">Change</button>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-sm text-gray-500">Change Password</div>
+                <div class="text-xs text-gray-400">Use the signup form to reset password locally.</div>
+              </div>
+              <button id="changePassBtn" class="px-3 py-1 rounded bg-white border text-sm">Change</button>
+            </div>
+          </div>
+
+          <h2 class="font-semibold mt-6 mb-3">Preferences</h2>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-base font-medium">Dark Mode</div>
+                <div class="text-sm text-gray-400">Toggle dark theme</div>
+              </div>
+              <label class="inline-flex items-center cursor-pointer">
+                <input id="prefDark" type="checkbox" class="hidden" />
+                <span id="prefDarkUi" class="pref-toggle" aria-hidden="true"><span class="knob"></span></span>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-base font-medium">Email Notifications</div>
+                <div class="text-sm text-gray-400">Receive occasional updates</div>
+              </div>
+              <label class="inline-flex items-center cursor-pointer">
+                <input id="prefEmail" type="checkbox" class="hidden" />
+                <span id="prefEmailUi" class="pref-toggle" aria-hidden="true"><span class="knob"></span></span>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-base font-medium">Daily Reminders</div>
+                <div class="text-sm text-gray-400">Get a daily reminder to do your habit</div>
+              </div>
+              <label class="inline-flex items-center cursor-pointer">
+                <input id="prefDaily" type="checkbox" class="hidden" />
+                <span id="prefDailyUi" class="pref-toggle" aria-hidden="true"><span class="knob"></span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="mt-6 text-right">
+            <button id="saveSettingsBtn" class="bg-[#2D8A4E] text-white px-4 py-2 rounded-lg">Save Settings</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+<script>
+  function getCurrentUser(){ try{ const cur=JSON.parse(localStorage.getItem('greensteps_current')||'null'); if(cur){ return cur; } return { id: 'demo', name: 'Guest' }; }catch(e){ return { id: 'demo', name: 'Guest' }; } }
+  function userKey(base){ const u=getCurrentUser(); if(!u) return base+'_demo'; return base+'_'+(u.id||'demo'); }
+
+  document.getElementById('logoutBtn').addEventListener('click', ()=>{ localStorage.removeItem('greensteps_current'); window.location.href='login.html'; });
+
+  function toggleUi(span, checked){
+    try{
+      if(!span) return;
+      if(checked) { span.classList.add('on'); span.style.backgroundColor = '#2D8A4E'; }
+      else { span.classList.remove('on'); span.style.backgroundColor = '#E5E7EB'; }
+    }catch(e){}
+  }
+
+  (function init(){
+    const cur = getCurrentUser();
+    const acctName = document.getElementById('acctName');
+    if(!cur){ acctName.textContent = 'Guest (login to edit)'; } else { acctName.textContent = cur.name || cur.email; }
+
+    // load saved prefs
+    const k = userKey('greensteps_settings');
+    const prefs = k ? JSON.parse(localStorage.getItem(k)||'{}') : {};
+    const dark = !!prefs.dark; const email = !!prefs.email; const daily = !!prefs.daily;
+    document.getElementById('prefDark').checked = dark; document.getElementById('prefEmail').checked = email; document.getElementById('prefDaily').checked = daily;
+    toggleUi(document.getElementById('prefDarkUi'), dark);
+    // apply dark mode immediately on load
+    if(dark) document.documentElement.classList.add('dark-mode'); else document.documentElement.classList.remove('dark-mode');
+    toggleUi(document.getElementById('prefEmailUi'), email);
+    toggleUi(document.getElementById('prefDailyUi'), daily);
+
+    // wire clicks on pseudo-switch; apply dark-mode immediately when toggled
+    ['Dark','Email','Daily'].forEach(id=>{
+      const inp = document.getElementById('pref'+id);
+      const ui = document.getElementById('pref'+id+'Ui');
+      // reflect initial state
+      toggleUi(ui, inp.checked);
+      // click/tap on span or its label should toggle the input reliably
+      try{
+        const label = ui.closest('label') || ui.parentElement;
+        if(label){
+          label.addEventListener('click', (ev)=>{
+            ev.preventDefault(); // avoid double toggles
+            inp.checked = !inp.checked;
+            toggleUi(ui, inp.checked);
+            if(id==='Dark'){
+              if(inp.checked) document.documentElement.classList.add('dark-mode'); else document.documentElement.classList.remove('dark-mode');
+            }
+            // emit change event for other listeners
+            try{ inp.dispatchEvent(new Event('change')); }catch(e){}
+          });
+        } else {
+          ui.addEventListener('click', ()=>{
+            inp.checked = !inp.checked; toggleUi(ui, inp.checked); if(id==='Dark'){ if(inp.checked) document.documentElement.classList.add('dark-mode'); else document.documentElement.classList.remove('dark-mode'); }
+          });
+        }
+      }catch(err){}
+      // also listen to changes on the hidden input (programmatic)
+      inp.addEventListener('change', ()=>{ toggleUi(ui, inp.checked); if(id==='Dark'){ if(inp.checked) document.documentElement.classList.add('dark-mode'); else document.documentElement.classList.remove('dark-mode'); } });
+    });
+
+    document.getElementById('saveSettingsBtn').addEventListener('click', ()=>{
+      const k = userKey('greensteps_settings');
+      const prefs = { dark: !!document.getElementById('prefDark').checked, email: !!document.getElementById('prefEmail').checked, daily: !!document.getElementById('prefDaily').checked };
+      localStorage.setItem(k, JSON.stringify(prefs));
+      // trigger storage event for other pages/tabs
+      try{ window.dispatchEvent(new StorageEvent('storage',{key:k, newValue:JSON.stringify(prefs)})); }catch(e){}
+      alert('Settings saved');
+    });
+  })();
+
+  // keep UI in sync when prefs change in other tabs
+  window.addEventListener('storage', (e)=>{
+    try{
+      if(!e.key) return;
+      if(e.key.indexOf('greensteps_settings_')===0){
+        const cur = getCurrentUser(); const id = cur ? cur.id : 'demo'; const k = 'greensteps_settings_'+id;
+        if(e.key!==k) return;
+        const prefs = JSON.parse(localStorage.getItem(k)||'{}');
+        document.getElementById('prefDark').checked = !!prefs.dark; document.getElementById('prefEmail').checked = !!prefs.email; document.getElementById('prefDaily').checked = !!prefs.daily;
+        toggleUi(document.getElementById('prefDarkUi'), !!prefs.dark); toggleUi(document.getElementById('prefEmailUi'), !!prefs.email); toggleUi(document.getElementById('prefDailyUi'), !!prefs.daily);
+        if(prefs.dark) document.documentElement.classList.add('dark-mode'); else document.documentElement.classList.remove('dark-mode');
+      }
+    }catch(err){}
+  });
+</script>
+</body>
+</html>

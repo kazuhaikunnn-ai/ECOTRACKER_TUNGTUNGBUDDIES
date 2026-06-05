@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GreenSteps - Eco Quiz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style> @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap'); body{font-family:Poppins, sans-serif}</style>
+  <style>
+    .dark-mode { background-color: #071024; color: #e6eef6; }
+    .dark-mode aside { background-color: #072018 !important; color: #cfe8d0; }
+    .dark-mode .bg-white { background-color: #071021 !important; border-color: #13303a !important; color: #d1d5db; }
+    .dark-mode .text-gray-500 { color: #9ca3af !important; }
+    .dark-mode .border-gray-100 { border-color: rgba(255,255,255,0.06) !important; }
+  </style>
+  <style>
+    /* Lighten hero card and image for better contrast */
+    .quiz-hero { background-color: #eaf6e6; }
+    .quiz-hero img{ filter: brightness(1.12) saturate(0.95); opacity:0.98; border-radius:8px; }
+  </style>
+</head>
+<body class="bg-[#F8FBF8]">
+  <div class="min-h-screen flex">
+    <aside class="w-64 bg-[#1E5E34] text-white p-6">
+      <div class="flex items-center space-x-3 mb-8">
+        <i class="fa-solid fa-recycle text-2xl text-emerald-400"></i>
+        <a href="dashboard.html" class="font-bold text-xl tracking-wider">GREENSTEPS</a>
+      </div>
+      <nav class="space-y-2">
+        <a href="dashboard.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-chart-pie w-5 text-lg"></i> <span>Dashboard</span>
+        </a>
+        <a href="h
+        abits.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-repeat w-5 text-lg"></i> <span>My Habits</span>
+        </a>
+        <a href="goals.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-bullseye w-5 text-lg"></i> <span>Goals</span>
+        </a>
+        <a href="calendar.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-calendar-days w-5 text-lg"></i> <span>Calendar</span>
+        </a>
+        <a href="ecoquiz.html" class="nav-link flex items-center space-x-3 bg-[#2D8A4E] text-white px-4 py-3 rounded-xl font-semibold transition-all shadow-sm">
+          <i class="fa-solid fa-lightbulb w-5 text-lg"></i> <span>Eco Quiz</span>
+        </a>
+        <a href="progress.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-chart-line w-5 text-lg"></i> <span>Progress</span>
+        </a>
+        <a href="checklist.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-list-check w-5 text-lg"></i> <span>Checklist</span>
+        </a>
+        <a href="tips.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-quote-left w-5 text-lg"></i> <span>Tips</span>
+        </a>
+        <a href="profile.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-user w-5 text-lg"></i> <span>Profile</span>
+        </a>
+        <a href="settings.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-gear w-5 text-lg"></i> <span>Settings</span>
+        </a>
+      </nav>
+      <div class="p-6">
+        <button id="logoutBtn" class="w-full flex items-center space-x-3 text-emerald-200 hover:text-white px-4 py-3 rounded-xl hover:bg-red-900/20 transition-all font-medium">
+          <i class="fa-solid fa-right-from-bracket text-lg"></i> <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="flex-1 p-8">
+      <header class="flex items-center justify-between mb-6">
+        <div>
+          <h1 class="text-2xl font-bold">Eco Quiz</h1>
+          <p class="text-sm text-gray-500">Test your eco knowledge — save results to your profile</p>
+        </div>
+        <div class="flex items-center space-x-4">
+          <div class="relative bg-gray-50 border border-gray-200 px-4 py-2 rounded-xl text-sm text-gray-600">Quick Quiz</div>
+        </div>
+      </header>
+
+      <div id="demoBanner" class="hidden max-w-4xl mx-auto mt-2 mb-4 px-4 py-2 rounded-lg bg-yellow-50 border border-yellow-100 text-sm text-yellow-800">Viewing demo data — <a href="signup.html" class="underline font-semibold">Sign up</a> to save your own data.</div>
+
+      <div class="w-full">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <div id="quizContainer">
+            <!-- question injected here -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+<script>
+  function getCurrentUser(){ try{ const cur=JSON.parse(localStorage.getItem('greensteps_current')||'null'); if(cur){ window.__greensteps_demo=false; return cur;} window.__greensteps_demo=true; return {id:'demo',name:'Guest'}; }catch(e){ window.__greensteps_demo=true; return {id:'demo',name:'Guest'}; } }
+  function userKey(base){ const u=getCurrentUser(); if(!u) return null; return base+'_'+(u.id||'demo'); }
+
+  const questionSets = {
+    general: [
+      {q:'Which action reduces plastic waste the most?', choices:['Using single-use bags','Using reusable bottles','Buying bottled water','Using plastic straws'], a:1},
+      {q:'What is the best way to reduce home energy use?', choices:['Leaving lights on','Turning off appliances when not in use','Running appliances half-full','Using incandescent bulbs'], a:1},
+      {q:'Which transport option has the lowest carbon footprint?', choices:['Driving alone','Carpooling','Walking/Biking','Taking a taxi'], a:2}
+    ],
+    habits: [
+      {q:'Which habit most reduces waste?', choices:['Using reusable bag','Buying packaged food','Using disposable cutlery','Ordering single-use drinks'], a:0},
+      {q:'How often should you carry a reusable bottle?', choices:['Never','Only on trips','Every day','Only at home'], a:2}
+    ],
+    energy: [
+      {q:'A quick way to save electricity is to?', choices:['Leave devices on standby','Turn off lights when leaving a room','Run dishwasher half-empty','Keep windows closed in summer'], a:1},
+      {q:'Which bulb is most efficient?', choices:['Incandescent','Halogen','CFL','LED'], a:3}
+    ]
+    ,waste: [
+      {q:'What is the best way to reduce food waste?', choices:['Buy in bulk and plan meals','Buy pre-packaged snacks','Throw leftovers','Shop daily without plan'], a:0},
+      {q:'Which is recyclable?', choices:['Pizza box greasy','Glass bottle','Wet paper towel','Used diapers'], a:1}
+    ],
+    transport: [
+      {q:'Which reduces transport emissions most?', choices:['Driving alone','Carpooling','Cycling','Idling the engine'], a:2},
+      {q:'Public transport is best when?', choices:['Empty','Crowded and long route','Available and frequent','Only at night'], a:2}
+    ],
+    water: [
+      {q:'Small habit to save water?', choices:['Long showers','Fix leaks','Let tap run while brushing','Water plants at noon'], a:1},
+      {q:'Efficient watering is done when?', choices:['Midday','Night','Early morning','Afternoon'], a:2}
+    ],
+    biodiversity: [
+      {q:'Planting native species helps by?', choices:['Attracting pests','Supporting local wildlife','Needing more water','Increasing maintenance'], a:1},
+      {q:'A good practice for biodiversity?', choices:['Removing all plants','Keeping hedges wild','Using many pesticides','Clearing leaf litter entirely'], a:1}
+    ]
+  };
+
+  let currentSet = null;
+  let currentQuizName = null;
+  let idx = 0, score = 0;
+
+  function showQuizPicker(){ const c=document.getElementById('quizContainer'); c.innerHTML = `
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div class="row-span-2 quiz-hero p-6 rounded-2xl shadow-sm border border-gray-200 text-center flex flex-col justify-between">
+        <div>
+          <div class="inline-block bg-[#2D8A4E] text-white px-6 py-2 rounded-full mb-4 font-semibold">ECO AWARENESS</div>
+          <img src="eco.jpg" alt="eco" class="mx-auto w-32 h-32 object-cover rounded-md mb-4">
+          <p class="text-sm text-gray-700">Test your knowledge about the environment and our planet.</p>
+        </div>
+        <div class="mt-4">
+          <button data-quiz="general" class="w-full bg-[#2D8A4E] text-white px-4 py-2 rounded">Start</button>
+        </div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
+        <div class="inline-block bg-emerald-700 text-white px-4 py-1 rounded-full mb-3 font-semibold">HABIT TIPS</div>
+        <i class="fa-solid fa-repeat text-4xl text-emerald-500 mb-3"></i>
+        <h4 class="font-semibold">Habits</h4>
+        <p class="text-xs text-gray-500 mt-2">Practical questions about eco-friendly habits.</p>
+        <div class="mt-4"><button data-quiz="habits" class="w-full bg-[#2D8A4E] text-white px-3 py-2 rounded">Start</button></div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
+        <div class="inline-block bg-emerald-700 text-white px-4 py-1 rounded-full mb-3 font-semibold">ENERGY</div>
+        <i class="fa-solid fa-bolt text-4xl text-yellow-500 mb-3"></i>
+        <h4 class="font-semibold">Energy</h4>
+        <p class="text-xs text-gray-500 mt-2">Questions about saving energy at home and work.</p>
+        <div class="mt-4"><button data-quiz="energy" class="w-full bg-[#2D8A4E] text-white px-3 py-2 rounded">Start</button></div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
+        <div class="inline-block bg-emerald-700 text-white px-4 py-1 rounded-full mb-3 font-semibold">WASTE</div>
+        <i class="fa-solid fa-trash-arrow-up text-4xl text-emerald-500 mb-3"></i>
+        <h4 class="font-semibold">Waste</h4>
+        <p class="text-xs text-gray-500 mt-2">How to reduce and sort waste properly.</p>
+        <div class="mt-4"><button data-quiz="waste" class="w-full bg-[#2D8A4E] text-white px-3 py-2 rounded">Start</button></div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
+        <div class="inline-block bg-emerald-700 text-white px-4 py-1 rounded-full mb-3 font-semibold">TRANSPORT</div>
+        <i class="fa-solid fa-bicycle text-4xl text-emerald-500 mb-3"></i>
+        <h4 class="font-semibold">Transport</h4>
+        <p class="text-xs text-gray-500 mt-2">Reduce emissions with better transport choices.</p>
+        <div class="mt-4"><button data-quiz="transport" class="w-full bg-[#2D8A4E] text-white px-3 py-2 rounded">Start</button></div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
+        <div class="inline-block bg-emerald-700 text-white px-4 py-1 rounded-full mb-3 font-semibold">WATER</div>
+        <i class="fa-solid fa-water text-4xl text-blue-500 mb-3"></i>
+        <h4 class="font-semibold">Water</h4>
+        <p class="text-xs text-gray-500 mt-2">Save and use water efficiently.</p>
+        <div class="mt-4"><button data-quiz="water" class="w-full bg-[#2D8A4E] text-white px-3 py-2 rounded">Start</button></div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
+        <div class="inline-block bg-emerald-700 text-white px-4 py-1 rounded-full mb-3 font-semibold">BIODIVERSITY</div>
+        <i class="fa-solid fa-paw text-4xl text-emerald-500 mb-3"></i>
+        <h4 class="font-semibold">Biodiversity</h4>
+        <p class="text-xs text-gray-500 mt-2">Protect local species and habitats.</p>
+        <div class="mt-4"><button data-quiz="biodiversity" class="w-full bg-[#2D8A4E] text-white px-3 py-2 rounded">Start</button></div>
+      </div>
+    </div>`;
+    c.querySelectorAll('button[data-quiz]').forEach(b=> b.addEventListener('click', ()=>{ selectQuiz(b.dataset.quiz); }));
+  }
+
+  // improved selectQuiz that supports optional count (1-10) and randomizes questions
+  function shuffleArray(arr){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+  function selectQuiz(name, count){ currentQuizName = name; const pool = (questionSets[name] || questionSets.general).slice(); if(!count) count = pool.length; const n = Math.max(1, Math.min(10, Number(count)||pool.length)); const shuffled = shuffleArray(pool); currentSet = shuffled.slice(0, Math.min(n, shuffled.length)); idx = 0; score = 0; renderQuestion(); }
+
+  function renderQuestion(){ const c=document.getElementById('quizContainer'); if(!currentSet) return showQuizPicker(); const q=currentSet[idx]; c.innerHTML = `\n    <div class="mb-4">\n      <div class='text-sm text-gray-500'>Question ${idx+1} of ${currentSet.length}</div>\n      <h3 class='font-semibold text-lg mt-2 mb-3'>${escapeHtml(q.q)}</h3>\n      <div class='space-y-2'>${q.choices.map((ch,i)=>`<label class="block p-3 border rounded hover:bg-gray-50"><input type='radio' name='choice' value='${i}' class='mr-2'> ${escapeHtml(ch)}</label>`).join('')}</div>\n    </div>\n    <div class='flex items-center justify-between'>\n      <div id='quizMsg' class='text-sm text-red-500'></div>\n      <div>\n        <button id='skipBtn' class='px-3 py-1 border rounded mr-2'>Skip</button>\n        <button id='submitBtn' class='bg-[#2D8A4E] text-white px-4 py-2 rounded'>Submit</button>\n      </div>\n    </div>`;
+    document.getElementById('submitBtn').addEventListener('click', onSubmit);
+    document.getElementById('skipBtn').addEventListener('click', ()=>{ idx++; if(idx>=currentSet.length) finishQuiz(); else renderQuestion(); }); }
+
+  function onSubmit(){ const sel = document.querySelector('input[name="choice"]:checked'); const msg=document.getElementById('quizMsg'); if(!sel){ msg.textContent='Please select an answer or skip'; return; } const val = Number(sel.value); const correct = (val === currentSet[idx].a); if(correct){ score++; addPoints(1); } idx++; if(idx>=currentSet.length) finishQuiz(); else renderQuestion(); }
+
+  function finishQuiz(){ const c=document.getElementById('quizContainer'); c.innerHTML = `<div class='text-center'><h3 class='text-xl font-bold mb-2'>Quiz Complete</h3><p class='text-sm text-gray-600 mb-4'>You scored ${score} / ${currentSet.length}</p><div class='space-x-2'><button id='retake' class='px-4 py-2 border rounded'>Retake</button><button id='done' class='px-4 py-2 bg-[#2D8A4E] text-white rounded'>Done</button></div></div>`; document.getElementById('retake').addEventListener('click', ()=>{ idx=0; score=0; renderQuestion(); }); document.getElementById('done').addEventListener('click', ()=>{ saveResult(); alert('Result saved to your profile'); }); }
+
+  function saveResult(){ const quizName = currentQuizName || 'general'; const k = userKey('greensteps_quiz_' + quizName); if(!k) return; const all = JSON.parse(localStorage.getItem(k)||'[]'); all.push({ date: new Date().toISOString(), score, total: (currentSet? currentSet.length : 0), quiz: quizName }); localStorage.setItem(k, JSON.stringify(all)); }
+
+  function addPoints(n){ const k = userKey('greensteps_points'); if(!k) return; try{ const cur = parseInt(localStorage.getItem(k)||'0',10) || 0; const next = Math.min(999, cur + Number(n||0)); localStorage.setItem(k, String(next)); // notify other listeners
+    try{ window.dispatchEvent(new CustomEvent('greensteps_points_changed', { detail: { points: next } })); }catch(e){}
+  }catch(e){} }
+
+  // legacy helper - explicit broadcast (calls the same event)
+  function broadcastPointsUpdate(){ try{ const u = getCurrentUser(); const id = u? (u.id||'demo') : 'demo'; const key = 'greensteps_points_' + id; const value = parseInt(localStorage.getItem(key)||'0',10) || 0; window.dispatchEvent(new CustomEvent('greensteps_points_changed', { detail: { points: value } })); }catch(e){} }
+
+  function escapeHtml(s){ return String(s||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+
+  // init - show picker first
+  showQuizPicker();
+  (function applyDark(){ try{ const cur = JSON.parse(localStorage.getItem('greensteps_current')||'null'); const id = cur ? cur.id : 'demo'; const prefs = JSON.parse(localStorage.getItem('greensteps_settings_'+id)||'{}'); if(prefs.dark) document.documentElement.classList.add('dark-mode'); else document.documentElement.classList.remove('dark-mode'); }catch(e){} })();
+  // enhance the picker by adding a count selector (1-10) next to each Start button
+  (function enhanceQuizPicker(){ try{
+    const container = document.getElementById('quizContainer'); if(!container) return;
+    container.querySelectorAll('button[data-quiz]').forEach(btn=>{
+      // avoid double-inserting if already enhanced
+      if(btn.dataset.enhanced) return;
+      const select = document.createElement('select'); select.className='border px-3 py-2 rounded text-sm'; select.setAttribute('data-count','1');
+      for(let i=1;i<=10;i++){ const opt = document.createElement('option'); opt.value = String(i); opt.textContent = i===1? '1 question' : `${i} questions`; select.appendChild(opt); }
+      btn.parentNode.insertBefore(select, btn);
+      // replace button with clone to remove old listeners and attach new handler
+      const clone = btn.cloneNode(true); clone.dataset.enhanced = '1';
+      btn.parentNode.replaceChild(clone, btn);
+      clone.addEventListener('click', (e)=>{
+        const count = Number(select.value||3);
+        selectQuiz(clone.dataset.quiz, Math.max(1, Math.min(10, count)));
+      });
+    });
+  }catch(e){console.warn(e)} })();
+  try{ if(window.__greensteps_demo){ document.getElementById('demoBanner').classList.remove('hidden'); } }catch(e){}
+  try{ const lb=document.getElementById('logoutBtn'); if(lb){ lb.addEventListener('click', ()=>{ localStorage.removeItem('greensteps_current'); window.location.href='login.html'; }); } }catch(e){}
+  // highlight active nav
+  (function(){ try{ const links=document.querySelectorAll('.nav-link'); const current=(location.pathname.split('/').pop()||'ecoquiz.html').toLowerCase(); links.forEach(a=>{ const href=(a.getAttribute('href')||'').split('/').pop().toLowerCase(); if(href===current){ a.classList.add('bg-[#2D8A4E]','text-white','font-semibold'); } else { a.classList.remove('bg-[#2D8A4E]','text-white','font-semibold'); } }); }catch(e){} })();
+</script>
+</body>
+</html>

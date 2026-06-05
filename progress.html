@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GreenSteps - Progress</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style> @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap'); body{font-family:Poppins, sans-serif}</style>
+  <style>
+    .dark-mode { background-color: #071024; color: #e6eef6; }
+    .dark-mode aside { background-color: #072018 !important; color: #cfe8d0; }
+    .dark-mode .bg-white { background-color: #071021 !important; border-color: #13303a !important; color: #d1d5db; }
+    .dark-mode .text-gray-500 { color: #9ca3af !important; }
+    .dark-mode .border-gray-100 { border-color: rgba(255,255,255,0.06) !important; }
+  </style>
+</head>
+<body class="bg-[#F8FBF8]">
+  <div class="min-h-screen flex">
+    <aside class="w-64 bg-[#1E5E34] text-white p-6">
+      <div class="flex items-center space-x-3 mb-8">
+        <i class="fa-solid fa-recycle text-2xl text-emerald-400"></i>
+        <a href="dashboard.html" class="font-bold text-xl tracking-wider">GREENSTEPS</a>
+      </div>
+      <nav class="space-y-2">
+        <a href="dashboard.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-chart-pie w-5 text-lg"></i> <span>Dashboard</span>
+        </a>
+        <a href="habits.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-repeat w-5 text-lg"></i> <span>My Habits</span>
+        </a>
+        <a href="goals.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-bullseye w-5 text-lg"></i> <span>Goals</span>
+        </a>
+        <a href="calendar.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-calendar-days w-5 text-lg"></i> <span>Calendar</span>
+        </a>
+        <a href="ecoquiz.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-lightbulb w-5 text-lg"></i> <span>Eco Quiz</span>
+        </a>
+        <a href="progress.html" class="nav-link flex items-center space-x-3 bg-[#2D8A4E] text-white px-4 py-3 rounded-xl font-semibold transition-all shadow-sm">
+          <i class="fa-solid fa-chart-line w-5 text-lg"></i> <span>Progress</span>
+        </a>
+        <a href="checklist.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-list-check w-5 text-lg"></i> <span>Checklist</span>
+        </a>
+        <a href="tips.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-quote-left w-5 text-lg"></i> <span>Tips</span>
+        </a>
+        <a href="profile.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-user w-5 text-lg"></i> <span>Profile</span>
+        </a>
+        <a href="settings.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-gear w-5 text-lg"></i> <span>Settings</span>
+        </a>
+      </nav>
+      <div class="p-6">
+        <button id="logoutBtn" class="w-full flex items-center space-x-3 text-emerald-200 hover:text-white px-4 py-3 rounded-xl hover:bg-red-900/20 transition-all font-medium">
+          <i class="fa-solid fa-right-from-bracket text-lg"></i> <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="flex-1 p-8">
+      <header class="mb-6">
+        <h1 class="text-2xl font-bold">Progress</h1>
+        <p class="text-sm text-gray-500">Track your progress over time</p>
+      </header>
+
+      <div id="demoBanner" class="hidden w-full mt-2 mb-4 px-4 py-2 rounded-lg bg-yellow-50 border border-yellow-100 text-sm text-yellow-800">Viewing demo data — <a href="signup.html" class="underline font-semibold">Sign up</a> to save your own data.</div>
+
+      <div class="w-full">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="p-6 bg-emerald-50 rounded-lg text-center"> <div class="font-semibold text-lg">Total Eco Score</div><div id="ecoScore" class="text-3xl mt-2">0</div></div>
+            <div class="p-6 bg-emerald-50 rounded-lg text-center"> <div class="font-semibold text-lg">Habits Completed</div><div id="habitsCompleted" class="text-3xl mt-2">0</div></div>
+            <div class="p-6 bg-emerald-50 rounded-lg text-center"> <div class="font-semibold text-lg">Goals Achieved</div><div id="goalsAchieved" class="text-3xl mt-2">0</div></div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+            <div class="lg:col-span-2 bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
+              <div class="flex items-start justify-between mb-4">
+                <div>
+                  <div class="text-sm text-gray-500">Eco Score Trend</div>
+                  <div class="text-lg font-semibold">This Month</div>
+                </div>
+                <div class="text-sm text-gray-400">720 pts</div>
+              </div>
+
+              <div class="w-full h-48">
+                <svg viewBox="0 0 600 200" class="w-full h-full">
+                  <defs>
+                    <linearGradient id="g" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#2f8f4e" stop-opacity="0.18" />
+                      <stop offset="100%" stop-color="#2f8f4e" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <polyline fill="url(#g)" points="0,150 80,130 160,110 240,120 320,90 400,100 480,70 560,60" stroke="#2f8f4e" stroke-width="3" fill-opacity="0.3" />
+                  <polyline points="0,150 80,130 160,110 240,120 320,90 400,100 480,70 560,60" stroke="#2f8f4e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                  <!-- markers -->
+                  <g fill="#fff" stroke="#2f8f4e">
+                    <circle cx="0" cy="150" r="4" />
+                    <circle cx="80" cy="130" r="4" />
+                    <circle cx="160" cy="110" r="4" />
+                    <circle cx="240" cy="120" r="4" />
+                    <circle cx="320" cy="90" r="4" />
+                    <circle cx="400" cy="100" r="4" />
+                    <circle cx="480" cy="70" r="4" />
+                    <circle cx="560" cy="60" r="4" />
+                  </g>
+                </svg>
+              </div>
+
+              <div class="flex items-center justify-between mt-4 text-sm text-gray-500">
+                <div class="space-x-4">
+                  <span>May 1</span>
+                  <span>May 7</span>
+                  <span>May 14</span>
+                  <span>May 21</span>
+                  <span>May 28</span>
+                </div>
+                <div class="text-green-600 font-semibold">+8% from last month</div>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <div class="text-sm text-gray-500">Completion Rate</div>
+                <div class="text-sm text-gray-400">75%</div>
+              </div>
+
+              <div class="flex items-end justify-center space-x-3 h-28">
+                <div class="flex flex-col items-center">
+                  <div class="w-6 bg-[#2D8A4E] rounded-t-md" style="height:60%"></div>
+                  <div class="text-xs mt-2 text-gray-600">Mon</div>
+                </div>
+                <div class="flex flex-col items-center">
+                  <div class="w-6 bg-[#2D8A4E] rounded-t-md" style="height:65%"></div>
+                  <div class="text-xs mt-2 text-gray-600">Tue</div>
+                </div>
+                <div class="flex flex-col items-center">
+                  <div class="w-6 bg-[#2D8A4E] rounded-t-md" style="height:70%"></div>
+                  <div class="text-xs mt-2 text-gray-600">Wed</div>
+                </div>
+                <div class="flex flex-col items-center">
+                  <div class="w-6 bg-[#2D8A4E] rounded-t-md" style="height:55%"></div>
+                  <div class="text-xs mt-2 text-gray-600">Thu</div>
+                </div>
+                <div class="flex flex-col items-center">
+                  <div class="w-6 bg-[#2D8A4E] rounded-t-md" style="height:80%"></div>
+                  <div class="text-xs mt-2 text-gray-600">Fri</div>
+                </div>
+                <div class="flex flex-col items-center">
+                  <div class="w-6 bg-[#2D8A4E] rounded-t-md" style="height:85%"></div>
+                  <div class="text-xs mt-2 text-gray-600">Sat</div>
+                </div>
+                <div class="flex flex-col items-center">
+                  <div class="w-6 bg-[#2D8A4E] rounded-t-md" style="height:75%"></div>
+                  <div class="text-xs mt-2 text-gray-600">Sun</div>
+                </div>
+              </div>
+
+              <div class="mt-4 text-sm text-gray-500">Great progress! Keep completing your habits to raise your weekly score.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+<script>
+  // common helpers and realtime update logic
+  function getCurrentUser(){ try{ const cur = JSON.parse(localStorage.getItem('greensteps_current')||'null'); if(cur){ window.__greensteps_demo=false; return cur; } window.__greensteps_demo=true; return {id:'demo', name:'Guest'}; }catch(e){ window.__greensteps_demo=true; return {id:'demo', name:'Guest'}; } }
+  function userKey(base){ const u=getCurrentUser(); if(!u) return null; return base + '_' + (u.id||'demo'); }
+
+  function readHabits(){ const k=userKey('greensteps_habits'); if(!k) return []; try{ return JSON.parse(localStorage.getItem(k)||'[]'); }catch(e){ return []; } }
+  function readGoals(){ const k=userKey('greensteps_goals'); if(!k) return []; try{ return JSON.parse(localStorage.getItem(k)||'[]'); }catch(e){ return []; } }
+  function readPoints(){ const k=userKey('greensteps_points'); if(!k) return null; try{ const raw = localStorage.getItem(k); if(raw === null) return null; return parseInt(raw||'0',10) || 0; }catch(e){ return null; } }
+
+  function applyNavHighlight(){ try{ const links=document.querySelectorAll('.nav-link'); const current=(location.pathname.split('/').pop()||'progress.html').toLowerCase(); links.forEach(a=>{ const href=(a.getAttribute('href')||'').split('/').pop().toLowerCase(); if(href===current){ a.classList.add('bg-[#2D8A4E]','text-white','font-semibold'); } else { a.classList.remove('bg-[#2D8A4E]','text-white','font-semibold'); } }); }catch(e){} }
+
+  function updateProgressPage(){ try{
+      const u = getCurrentUser(); if(!u) return;
+      const habits = readHabits(); const goals = readGoals();
+      const completedHabits = (habits||[]).filter(h=>h.done).length;
+      const goalsCompleted = (goals||[]).filter(g=> (g.progress||0) >= 100).length;
+      const goalsTotal = (goals||[]).length;
+      const points = readPoints();
+      // if points is explicitly set (quiz taken) use it, otherwise default eco score to 0
+      const eco = Math.min(999, (points !== null) ? points : 0);
+      const co2 = (completedHabits * 0.5 + goalsCompleted * 2).toFixed(1);
+
+      const elEco = document.querySelector('#demoBanner') ? document.querySelector('#demoBanner') : null;
+      // update DOM elements
+      try{ const ecoEl = document.getElementById('ecoScore'); if(ecoEl) ecoEl.textContent = eco; }catch(e){}
+      try{ const habitsEl = document.getElementById('habitsCompleted'); if(habitsEl) habitsEl.textContent = completedHabits; }catch(e){}
+      try{ const goalsC = document.getElementById('goalsAchieved'); if(goalsC) goalsC.textContent = goalsCompleted; }catch(e){}
+      try{ const co2El = document.getElementById('co2Saved'); if(co2El) co2El.textContent = co2; }catch(e){}
+    }catch(err){}
+  }
+
+  // initial wiring
+  try{ if(window.__greensteps_demo){ document.getElementById('demoBanner').classList.remove('hidden'); } }catch(e){}
+  try{ const lb=document.getElementById('logoutBtn'); if(lb){ lb.addEventListener('click', ()=>{ localStorage.removeItem('greensteps_current'); window.location.href='login.html'; }); } }catch(e){}
+  applyNavHighlight();
+
+  // update on storage events (real-time across tabs)
+  window.addEventListener('storage', (e)=>{
+    try{
+      if(!e.key) return;
+      if(e.key.indexOf('greensteps_habits_')===0 || e.key.indexOf('greensteps_goals_')===0 || e.key.indexOf('greensteps_points_')===0 || e.key.indexOf('greensteps_settings_')===0){ updateProgressPage(); }
+    }catch(err){}
+  });
+
+  // listen for same-tab custom event from quiz page to update immediately
+  window.addEventListener('greensteps_points_changed', function(e){ try{ updateProgressPage(); }catch(err){} });
+
+  // poll occasionally to catch same-tab changes
+  setInterval(updateProgressPage, 1500);
+
+  // apply dark theme from settings
+  (function applyDark(){ try{ const cur = JSON.parse(localStorage.getItem('greensteps_current')||'null'); const id = cur ? cur.id : 'demo'; const prefs = JSON.parse(localStorage.getItem('greensteps_settings_'+id)||'{}'); if(prefs.dark) document.documentElement.classList.add('dark-mode'); else document.documentElement.classList.remove('dark-mode'); }catch(e){} })();
+</script>
+</script>
+</body>
+</html>

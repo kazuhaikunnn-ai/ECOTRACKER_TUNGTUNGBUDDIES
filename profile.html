@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GreenSteps - Profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style> @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap'); body{font-family:Poppins, sans-serif}</style>
+  <style>
+    .dark-mode { background-color: #071024; color: #e6eef6; }
+    .dark-mode aside { background-color: #072018 !important; color: #cfe8d0; }
+    .dark-mode .bg-white { background-color: #071021 !important; border-color: #13303a !important; color: #d1d5db; }
+    .dark-mode .text-gray-500 { color: #9ca3af !important; }
+    .dark-mode .border-gray-100 { border-color: rgba(255,255,255,0.06) !important; }
+  </style>
+</head>
+<body class="bg-[#F8FBF8]">
+  <div class="min-h-screen flex">
+    <aside class="w-64 bg-[#1E5E34] text-white p-6">
+      <div class="flex items-center space-x-3 mb-8">
+        <i class="fa-solid fa-recycle text-2xl text-emerald-400"></i>
+        <a href="dashboard.html" class="font-bold text-xl tracking-wider">GREENSTEPS</a>
+      </div>
+      <nav class="space-y-2">
+        <a href="dashboard.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-chart-pie w-5 text-lg"></i> <span>Dashboard</span>
+        </a>
+        <a href="habits.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-repeat w-5 text-lg"></i> <span>My Habits</span>
+        </a>
+        <a href="goals.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-bullseye w-5 text-lg"></i> <span>Goals</span>
+        </a>
+        <a href="calendar.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-calendar-days w-5 text-lg"></i> <span>Calendar</span>
+        </a>
+        <a href="ecoquiz.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-lightbulb w-5 text-lg"></i> <span>Eco Quiz</span>
+        </a>
+        <a href="progress.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-chart-line w-5 text-lg"></i> <span>Progress</span>
+        </a>
+        <a href="checklist.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-list-check w-5 text-lg"></i> <span>Checklist</span>
+        </a>
+        <a href="tips.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-quote-left w-5 text-lg"></i> <span>Tips</span>
+        </a>
+        <a href="profile.html" class="nav-link flex items-center space-x-3 bg-[#2D8A4E] text-white px-4 py-3 rounded-xl font-semibold transition-all shadow-sm">
+          <i class="fa-solid fa-user w-5 text-lg"></i> <span>Profile</span>
+        </a>
+        <a href="settings.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-gear w-5 text-lg"></i> <span>Settings</span>
+        </a>
+      </nav>
+      <div class="p-6">
+        <button id="logoutBtn" class="w-full flex items-center space-x-3 text-emerald-200 hover:text-white px-4 py-3 rounded-xl hover:bg-red-900/20 transition-all font-medium">
+          <i class="fa-solid fa-right-from-bracket text-lg"></i> <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="flex-1 p-10">
+      <header class="mb-6">
+        <h1 class="text-3xl md:text-4xl font-bold">Profile</h1>
+        <p class="text-base text-gray-600">Manage your account</p>
+      </header>
+
+      <div class="w-full">
+        <div class="bg-white p-8 md:p-10 rounded-3xl shadow-lg border border-gray-100 max-w-4xl mx-auto">
+          <div class="flex items-center space-x-6">
+            <div class="w-40 h-40 bg-green-100 rounded-full flex items-center justify-center text-5xl text-[#2D8A4E] font-bold">JD</div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div id="profileName" class="text-3xl font-bold">User Name</div>
+                  <div id="profileEmail" class="text-base text-gray-600">email@example.com</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-xs text-gray-400">Member since</div>
+                  <div id="profileSince" class="font-semibold">-</div>
+                </div>
+              </div>
+              <div class="mt-4 flex items-center space-x-4">
+                <div class="p-4 bg-green-50 rounded-lg">
+                  <div class="text-sm text-gray-500">Points</div>
+                  <div id="profilePoints" class="font-bold text-2xl">0</div>
+                </div>
+                <div class="p-4 bg-white rounded-lg border border-gray-100">
+                  <div class="text-sm text-gray-500">Badges Earned</div>
+                  <div class="flex items-center space-x-2 mt-2">
+                    <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center text-sm">G</div>
+                    <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-sm">P</div>
+                    <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-sm">S</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <h3 class="font-semibold">About Me</h3>
+            <p id="profileAbout" class="text-base text-gray-600 mt-2">A short bio goes here. You can edit your profile to update this info.</p>
+          </div>
+
+          <div class="mt-6 text-right">
+            <button id="editProfileBtn" class="bg-[#2D8A4E] text-white px-6 py-3 rounded-lg text-lg">Edit Profile</button>
+          </div>
+
+          <div id="editPanel" class="hidden mt-6 border-t pt-4">
+            <form id="editForm" class="space-y-4">
+              <div>
+                <label class="text-sm text-gray-600">Full name</label>
+                <input id="editName" class="w-full mt-1 p-3 border rounded-lg" />
+              </div>
+              <div>
+                <label class="text-sm text-gray-600">Email</label>
+                <input id="editEmail" class="w-full mt-1 p-3 border rounded-lg" />
+              </div>
+              <div>
+                <label class="text-sm text-gray-600">About</label>
+                <textarea id="editAbout" class="w-full mt-1 p-3 border rounded-lg" rows="4"></textarea>
+              </div>
+              <div class="text-right">
+                <button type="button" id="saveProfileBtn" class="bg-[#2D8A4E] text-white px-6 py-3 rounded-lg text-lg">Save</button>
+                <button type="button" id="cancelEditBtn" class="ml-2 px-6 py-3 rounded-lg border">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+<script>
+  function getCurrentUser(){ try{ return JSON.parse(localStorage.getItem('greensteps_current')||'null'); }catch(e){ return null; } }
+  function readUsers(){ try{ return JSON.parse(localStorage.getItem('greensteps_users')||'[]'); }catch(e){ return []; } }
+  function saveUsers(u){ localStorage.setItem('greensteps_users', JSON.stringify(u)); }
+
+  document.getElementById('logoutBtn').addEventListener('click', ()=>{ localStorage.removeItem('greensteps_current'); window.location.href='login.html'; });
+
+  (function init(){
+    const cur = getCurrentUser();
+    if(!cur){ document.getElementById('profileName').textContent='Guest'; document.getElementById('profileEmail').textContent='Please log in.'; return; }
+    document.getElementById('profileName').textContent = cur.name || 'User';
+    document.getElementById('profileEmail').textContent = cur.email || '';
+    const since = new Date(cur.id || Date.now()).toLocaleDateString();
+    document.getElementById('profileSince').textContent = since;
+    // points: try read user-specific points (default 0 until quiz taken)
+    const rawPts = localStorage.getItem('greensteps_points_'+cur.id);
+    const pts = rawPts === null ? 0 : (parseInt(rawPts,10) || 0);
+    document.getElementById('profilePoints').textContent = pts;
+    // about: from optional profile storage
+    const extra = JSON.parse(localStorage.getItem('greensteps_profile_'+cur.id)||'{}');
+    if(extra.about) document.getElementById('profileAbout').textContent = extra.about;
+
+    // Edit handlers
+    document.getElementById('editProfileBtn').addEventListener('click', ()=>{
+      const panel = document.getElementById('editPanel'); panel.classList.remove('hidden');
+      document.getElementById('editName').value = cur.name || '';
+      document.getElementById('editEmail').value = cur.email || '';
+      document.getElementById('editAbout').value = extra.about || '';
+    });
+    document.getElementById('cancelEditBtn').addEventListener('click', ()=>{ document.getElementById('editPanel').classList.add('hidden'); });
+    document.getElementById('saveProfileBtn').addEventListener('click', ()=>{
+      const name = document.getElementById('editName').value.trim();
+      const email = document.getElementById('editEmail').value.trim();
+      const about = document.getElementById('editAbout').value.trim();
+      if(!name || !email){ alert('Name and email required'); return; }
+      // update users list
+      const users = readUsers();
+      const uidx = users.findIndex(u=>u.id==cur.id);
+      if(uidx!==-1){ users[uidx].name = name; users[uidx].email = email; saveUsers(users); }
+      // update current
+      const updated = { id: cur.id, name, email };
+      localStorage.setItem('greensteps_current', JSON.stringify(updated));
+      // save about
+      localStorage.setItem('greensteps_profile_'+cur.id, JSON.stringify({ about }));
+      // reflect UI
+      document.getElementById('profileName').textContent = name;
+      document.getElementById('profileEmail').textContent = email;
+      document.getElementById('profileAbout').textContent = about || 'A short bio goes here.';
+      document.getElementById('editPanel').classList.add('hidden');
+    });
+  })();
+  (function applyDark(){ try{ const cur = JSON.parse(localStorage.getItem('greensteps_current')||'null'); const id = cur ? cur.id : 'demo'; const prefs = JSON.parse(localStorage.getItem('greensteps_settings_'+id)||'{}'); if(prefs.dark) document.documentElement.classList.add('dark-mode'); else document.documentElement.classList.remove('dark-mode'); }catch(e){} })();
+</script>
+</body>
+</html>

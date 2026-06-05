@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GreenSteps - Goals</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style> @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap'); body{font-family:Poppins, sans-serif}</style>
+  <style>
+    .dark-mode { background-color: #071024; color: #e6eef6; }
+    .dark-mode aside { background-color: #072018 !important; color: #cfe8d0; }
+    .dark-mode .bg-white { background-color: #071021 !important; border-color: #13303a !important; color: #d1d5db; }
+    .dark-mode .text-gray-500 { color: #9ca3af !important; }
+    .dark-mode .border-gray-100 { border-color: rgba(255,255,255,0.06) !important; }
+  </style>
+</head>
+<body class="bg-[#F8FBF8]">
+  <div class="min-h-screen flex">
+    <aside class="w-64 bg-[#1E5E34] text-white p-6">
+      <div class="flex items-center space-x-3 mb-8">
+        <i class="fa-solid fa-recycle text-2xl text-emerald-400"></i>
+        <a href="dashboard.html" class="font-bold text-xl tracking-wider">GREENSTEPS</a>
+      </div>
+        <nav class="space-y-2">
+            <a href="dashboard.html" class="nav-link flex items-center space-x-3 bg-[#2D8A4E] text-white px-4 py-3 rounded-xl font-semibold transition-all shadow-sm">
+              <i class="fa-solid fa-chart-pie w-5 text-lg"></i> <span>Dashboard</span>
+            </a>
+            <a href="habits.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+              <i class="fa-solid fa-repeat w-5 text-lg"></i> <span>My Habits</span>
+            </a>
+            <a href="goals.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+              <i class="fa-solid fa-bullseye w-5 text-lg"></i> <span>Goals</span>
+            </a>
+            <a href="calendar.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+              <i class="fa-solid fa-calendar-days w-5 text-lg"></i> <span>Calendar</span>
+            </a>
+            <a href="ecoquiz.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+              <i class="fa-solid fa-lightbulb w-5 text-lg"></i> <span>Eco Quiz</span>
+            </a>
+            <a href="progress.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+              <i class="fa-solid fa-chart-line w-5 text-lg"></i> <span>Progress</span>
+            </a>
+            <a href="checklist.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+              <i class="fa-solid fa-list-check w-5 text-lg"></i> <span>Checklist</span>
+            </a>
+            <a href="tips.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+              <i class="fa-solid fa-quote-left w-5 text-lg"></i> <span>Tips</span>
+            </a>
+            <a href="profile.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+              <i class="fa-solid fa-user w-5 text-lg"></i> <span>Profile</span>
+            </a>
+            <a href="settings.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+              <i class="fa-solid fa-gear w-5 text-lg"></i> <span>Settings</span>
+            </a>
+          </nav>
+        <div class="p-6">
+          <button id="logoutBtn" class="w-full flex items-center space-x-3 text-emerald-200 hover:text-white px-4 py-3 rounded-xl hover:bg-red-900/20 transition-all font-medium">
+            <i class="fa-solid fa-right-from-bracket text-lg"></i> <span>Logout</span>
+          </button>
+        </div>
+    </aside>
+
+    <main class="flex-1 p-8">
+      <header class="flex items-center justify-between mb-6">
+        <div>
+          <h1 class="text-2xl font-bold">My Goals</h1>
+          <p class="text-sm text-gray-500">Set goals and achieve more</p>
+        </div>
+        <div>
+          <button id="addGoalBtn" class="bg-[#2D8A4E] text-white px-4 py-2 rounded-lg">+ New Goal</button>
+        </div>
+      </header>
+      <div id="demoBanner" class="hidden w-full mt-2 mb-4 px-4 py-2 rounded-lg bg-yellow-50 border border-yellow-100 text-sm text-yellow-800">Viewing demo data — <a href="signup.html" class="underline font-semibold">Sign up</a> to save your own data.</div>
+
+      <section class="w-full">
+        <div id="goalForm" class="hidden mb-4 p-4 bg-white rounded-lg shadow-sm border border-gray-100">
+          <div class="mb-2"><input id="goalTitle" class="w-full p-3 border rounded" placeholder="Goal title (e.g. Use less plastic this month)"></div>
+          <div class="mb-2"><input id="goalProgress" type="number" min="0" max="100" value="0" class="w-32 p-2 border rounded" placeholder="Progress %"></div>
+          <div class="flex space-x-2">
+            <button id="saveGoal" class="bg-[#2D8A4E] text-white px-4 py-2 rounded">Save</button>
+            <button id="cancelGoal" class="px-4 py-2 rounded border">Cancel</button>
+          </div>
+        </div>
+
+        <div id="goalsList" class="space-y-4"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function getCurrentUser(){
+      try{
+        const cur = JSON.parse(localStorage.getItem('greensteps_current')||'null');
+        if(cur){ window.__greensteps_demo = false; return cur; }
+        window.__greensteps_demo = true; return { id: 'demo', name: 'Guest' };
+      }catch(e){ window.__greensteps_demo = true; return { id: 'demo', name: 'Guest' }; }
+    }
+    function userKey(base){ const u=getCurrentUser(); if(!u) return null; const id = (u.id||'demo'); return base + '_' + String(id); }
+    function readGoals(){ const key = userKey('greensteps_goals'); if(!key) return []; try{ return JSON.parse(localStorage.getItem(key)||'[]'); }catch(e){ return []; } }
+    function saveGoals(g){ const key = userKey('greensteps_goals'); if(!key) return; localStorage.setItem(key, JSON.stringify(g)); }
+
+    function renderGoals(){
+      const user = getCurrentUser(); if(!user) return; document.title = `${user.name || user.email} — My Goals`;
+      const el = document.getElementById('goalsList'); el.innerHTML=''; const goals = readGoals();
+      if(goals.length===0){ el.innerHTML='<div class="text-gray-500">No goals yet — add a new goal.</div>'; return; }
+      goals.forEach(g=>{
+        const div = document.createElement('div'); div.className='bg-white p-4 rounded-lg border border-gray-100 shadow-sm flex items-center justify-between';
+        div.innerHTML = `
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="font-semibold text-gray-800">${escapeHtml(g.title)}</div>
+                <div class="text-xs text-gray-400">${escapeHtml(g.note||'')}</div>
+              </div>
+              <div class="text-sm text-gray-500 font-semibold">${g.progress}%</div>
+            </div>
+            <div class="w-full bg-gray-100 rounded-full h-3 overflow-hidden mt-3"><div style="width:${g.progress}%" class="h-3 bg-emerald-500"></div></div>
+          </div>
+          <div class="ml-4 flex flex-col items-end space-y-2">
+            <div class="text-xs text-gray-400"> </div>
+            <div class="flex items-center space-x-2">
+              <button data-id="${g.id}" class="incGoal px-3 py-1 bg-emerald-50 rounded">+5%</button>
+              <button data-id="${g.id}" class="decGoal px-3 py-1 bg-amber-50 rounded">-5%</button>
+            </div>
+          </div>
+        `;
+        el.appendChild(div);
+      });
+
+      document.querySelectorAll('.incGoal').forEach(b=> b.addEventListener('click', e=>{ const id=e.target.dataset.id; adjust(id,5); }));
+      document.querySelectorAll('.decGoal').forEach(b=> b.addEventListener('click', e=>{ const id=e.target.dataset.id; adjust(id,-5); }));
+      document.querySelectorAll('.delGoal').forEach(b=> b.addEventListener('click', e=>{ const id=e.target.dataset.id; let goals=readGoals(); goals=goals.filter(x=>String(x.id)!==String(id)); saveGoals(goals); renderGoals(); }));
+    }
+
+    function adjust(id, delta){ let goals = readGoals(); const idx = goals.findIndex(x=>String(x.id)===String(id)); if(idx>-1){ goals[idx].progress = Math.max(0, Math.min(100, (goals[idx].progress||0) + delta)); saveGoals(goals); renderGoals(); } }
+
+    function escapeHtml(s){ return String(s||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+
+    // UI
+    document.getElementById('addGoalBtn').addEventListener('click', ()=> document.getElementById('goalForm').classList.remove('hidden'));
+    document.getElementById('cancelGoal').addEventListener('click', ()=> document.getElementById('goalForm').classList.add('hidden'));
+    document.getElementById('saveGoal').addEventListener('click', ()=>{
+      const title = document.getElementById('goalTitle').value.trim(); const progress = parseInt(document.getElementById('goalProgress').value||0,10);
+      if(!title) return alert('Enter goal title'); const goals = readGoals(); goals.push({ id: Date.now(), title, progress: Math.max(0, Math.min(100, progress)) }); saveGoals(goals); document.getElementById('goalForm').classList.add('hidden'); document.getElementById('goalTitle').value=''; document.getElementById('goalProgress').value='0'; renderGoals();
+    });
+
+    // seed demo goals for first-time users
+    (function seedGoalsIfEmpty(){
+      const user = getCurrentUser(); if(!user) return; const key = userKey('greensteps_goals'); if(!key) return;
+      const existing = readGoals();
+      if(existing.length===0){
+        const sample = [
+          { id: Date.now()+1, title: 'Use less plastic this month', note: 'Reduce plastic usage by 100%', progress: 60 },
+          { id: Date.now()+2, title: 'Save 20 kWh of electricity', note: 'Conserve energy at home', progress: 75 },
+          { id: Date.now()+3, title: 'Plant 5 trees', note: 'Help increase green cover', progress: 40 },
+          { id: Date.now()+4, title: 'Recycle 15 kg of waste', note: 'Keep our environment clean', progress: 80 }
+        ];
+        saveGoals(sample);
+      }
+      try{ if(window.__greensteps_demo){ document.getElementById('demoBanner').classList.remove('hidden'); } }catch(e){}
+    })();
+    renderGoals();
+    // highlight active nav
+    (function(){ try{ const links=document.querySelectorAll('.nav-link'); const current=(location.pathname.split('/').pop()||'goals.html').toLowerCase(); links.forEach(a=>{ const href=(a.getAttribute('href')||'').split('/').pop().toLowerCase(); if(href===current){ a.classList.add('bg-[#2D8A4E]','text-white','font-semibold'); } else { a.classList.remove('bg-[#2D8A4E]','text-white','font-semibold'); } }); }catch(e){} })();
+
+    // logout wiring
+    try{ const lb = document.getElementById('logoutBtn'); if(lb){ lb.addEventListener('click', ()=>{ localStorage.removeItem('greensteps_current'); window.location.href='login.html'; }); } }catch(e){}
+    (function applyDark(){ try{ const cur = JSON.parse(localStorage.getItem('greensteps_current')||'null'); const id = cur ? cur.id : 'demo'; const prefs = JSON.parse(localStorage.getItem('greensteps_settings_'+id)||'{}'); if(prefs.dark) document.documentElement.classList.add('dark-mode'); else document.documentElement.classList.remove('dark-mode'); }catch(e){} })();
+  </script>
+</body>
+</html>

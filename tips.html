@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>GreenSteps - Tips</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<style> @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap'); body{font-family:Poppins, sans-serif}</style>
+	<style>
+		/* Flip card styles (with vendor prefixes to avoid mirrored text) */
+		.flip-card { perspective: 1000px; cursor: default; }
+		.flip-card-inner {
+			position: relative;
+			width: 100%;
+			height: 100%;
+			-webkit-transform-style: preserve-3d;
+			transform-style: preserve-3d;
+			-webkit-transition: -webkit-transform 0.6s;
+			transition: transform 0.6s;
+			will-change: transform;
+			transform-origin: center;
+		}
+		/* Instead of rotating the inner container (some browsers mirror text),
+		   rotate the front/back faces and toggle their transforms on the flipped state.
+		*/
+		.flip-card-front, .flip-card-back {
+			-webkit-backface-visibility: hidden;
+			backface-visibility: hidden;
+			position: absolute;
+			inset: 0;
+			-webkit-transform-style: preserve-3d;
+			transform-style: preserve-3d;
+			-webkit-transition: -webkit-transform 0.6s;
+			transition: transform 0.6s;
+		}
+		.flip-card-front { -webkit-transform: rotateY(0deg) translateZ(0); transform: rotateY(0deg) translateZ(0); }
+		.flip-card-back { -webkit-transform: rotateY(180deg) translateZ(0); transform: rotateY(180deg) translateZ(0); }
+		/* Flipped state: front becomes hidden (rotated), back becomes visible (0deg) */
+		.flip-card.is-flipped .flip-card-front { -webkit-transform: rotateY(180deg) translateZ(0); transform: rotateY(180deg) translateZ(0); }
+		.flip-card.is-flipped .flip-card-back { -webkit-transform: rotateY(0deg) translateZ(0); transform: rotateY(0deg) translateZ(0); }
+		.flip-card { min-height: 150px; }
+		</style>
+	<style>
+		/* Ensure card faces stretch and button area stays at bottom so buttons align */
+		.flip-card { min-height: 180px; }
+		.flip-card-front, .flip-card-back {
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			box-sizing: border-box;
+		}
+	</style>
+	<style>
+		/* Filter pill styles */
+		.filter-btn{
+			padding: .35rem .9rem;
+			border-radius: 9999px;
+			border: 1px solid #E6E6E6;
+			background: white;
+			color: #334155; /* slate-700 */
+			font-size: 0.75rem;
+			line-height: 1rem;
+			cursor: pointer;
+			box-shadow: none;
+		}
+		.filter-btn.active{
+			background: #ECFDF3; /* green-50 */
+			color: #166534; /* green-800 */
+			border-color: transparent;
+		}
+		.filter-btn:focus{ outline: 2px solid rgba(34,197,94,0.15); outline-offset: 2px; }
+	</style>
+</head>
+<body class="bg-[#F8FBF8]">
+	<div class="min-h-screen flex">
+		<aside class="w-64 bg-[#1E5E34] text-white p-6">
+			<div class="flex items-center space-x-3 mb-8">
+				<i class="fa-solid fa-recycle text-2xl text-emerald-400"></i>
+				<a href="dashboard.html" class="font-bold text-xl tracking-wider">GREENSTEPS</a>
+			</div>
+			<nav class="space-y-2">
+				<a href="dashboard.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+					<i class="fa-solid fa-chart-pie w-5 text-lg"></i> <span>Dashboard</span>
+				</a>
+				<a href="habits.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+					<i class="fa-solid fa-repeat w-5 text-lg"></i> <span>My Habits</span>
+				</a>
+				<a href="goals.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+					<i class="fa-solid fa-bullseye w-5 text-lg"></i> <span>Goals</span>
+				</a>
+				<a href="calendar.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+					<i class="fa-solid fa-calendar-days w-5 text-lg"></i> <span>Calendar</span>
+				</a>
+				<a href="ecoquiz.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+					<i class="fa-solid fa-lightbulb w-5 text-lg"></i> <span>Eco Quiz</span>
+				</a>
+				<a href="progress.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+					<i class="fa-solid fa-chart-line w-5 text-lg"></i> <span>Progress</span>
+				</a>
+				<a href="checklist.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+					<i class="fa-solid fa-list-check w-5 text-lg"></i> <span>Checklist</span>
+				</a>
+				<a href="tips.html" class="nav-link flex items-center space-x-3 bg-[#2D8A4E] text-white px-4 py-3 rounded-xl font-semibold transition-all shadow-sm">
+					<i class="fa-solid fa-quote-left w-5 text-lg"></i> <span>Tips</span>
+				</a>
+				<a href="profile.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+					<i class="fa-solid fa-user w-5 text-lg"></i> <span>Profile</span>
+				</a>
+				<a href="settings.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+					<i class="fa-solid fa-gear w-5 text-lg"></i> <span>Settings</span>
+				</a>
+			</nav>
+			<div class="p-6">
+				<button id="logoutBtn" class="w-full flex items-center space-x-3 text-emerald-200 hover:text-white px-4 py-3 rounded-xl hover:bg-red-900/20 transition-all font-medium">
+					<i class="fa-solid fa-right-from-bracket text-lg"></i> <span>Logout</span>
+				</button>
+			</div>
+		</aside>
+
+		<main class="flex-1 p-8">
+			<header class="mb-6">
+				<h1 class="text-2xl font-bold">Tips</h1>
+				<p class="text-sm text-gray-500">Daily tips and challenges</p>
+			</header>
+
+			<div id="demoBanner" class="hidden w-full mt-2 mb-4 px-4 py-2 rounded-lg bg-yellow-50 border border-yellow-100 text-sm text-yellow-800">Viewing demo data — <a href="signup.html" class="underline font-semibold">Sign up</a> to save your own data.</div>
+
+			<div class="w-full">
+				<div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+					<div class="flex items-center justify-between mb-4">
+						<div>
+							<h2 class="text-lg font-semibold">Tips</h2>
+							<div class="text-sm text-gray-500">Daily inspiration and positive reminders for a greener and better you.</div>
+						</div>
+							<div class="flex items-center space-x-3" id="filterButtons">
+							<button data-filter="all" class="filter-btn px-3 py-1 bg-green-50 text-green-700 rounded-full text-xs">All Tips</button>
+							<button data-filter="motivation" class="filter-btn px-3 py-1 bg-white border rounded-full text-xs">Motivation</button>
+							<button data-filter="sustainability" class="filter-btn px-3 py-1 bg-white border rounded-full text-xs">Sustainability</button>
+							<button data-filter="mindset" class="filter-btn px-3 py-1 bg-white border rounded-full text-xs">Mindset</button>
+							<button data-filter="habit" class="filter-btn px-3 py-1 bg-white border rounded-full text-xs">Habit Building</button>
+							<button data-filter="quotes" class="filter-btn px-3 py-1 bg-white border rounded-full text-xs">Quotes</button>
+						</div>
+					</div>
+
+					<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+						<div class="lg:col-span-2 space-y-4">
+							<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+								<!-- Tip card 01 -->
+								<div class="flip-card p-0" data-tip-id="1" data-category="motivation" role="button" tabindex="0">
+									<div class="flip-card-inner rounded-lg overflow-hidden">
+										<div class="flip-card-front p-4 rounded-lg bg-green-50">
+											<div class="flex items-start justify-between">
+												<div class="text-sm font-semibold">01</div>
+												<div class="text-sm text-gray-500">Flip to see more</div>
+											</div>
+											<div class="mt-4 font-semibold">Small steps today, big impact tomorrow.</div>
+											<div class="mt-4 text-right"><button class="flip-toggle bg-[#2D8A4E] text-white px-3 py-1 rounded-full text-xs">Flip →</button></div>
+										</div>
+										<div class="flip-card-back p-4 bg-white border border-gray-100">
+											<div class="font-semibold">Small steps — Details</div>
+											<div class="text-sm text-gray-600 mt-2">Try carrying a reusable bottle and a small tote for shopping. These tiny habits add up.</div>
+											<div class="mt-4 text-right flex items-center justify-end space-x-2">
+												<button class="flip-toggle back-btn bg-gray-100 px-3 py-1 rounded-full text-xs">Back</button>
+												<button class="share-tip bg-green-50 px-3 py-1 rounded-full text-xs">Share</button>
+											</div>
+										</div>
+									</div>
+								</div>
+								
+										<!-- Habit Building cards (three) inserted here so they appear as a row like Quotes -->
+										<div class="flip-card p-0" data-tip-id="15" data-category="habit" role="button" tabindex="0">
+											<div class="flip-card-inner rounded-lg overflow-hidden">
+												<div class="flip-card-front p-4 rounded-lg bg-green-50">
+													<div class="flex items-start justify-between"><div class="text-sm font-semibold">HB1</div><div class="text-sm text-gray-500">Flip to see more</div></div>
+													<div class="mt-4 font-semibold">Track one small habit daily.</div>
+													<div class="mt-4 text-right"><button class="flip-toggle bg-[#2D8A4E] text-white px-3 py-1 rounded-full text-xs">Flip →</button></div>
+												</div>
+												<div class="flip-card-back p-4 bg-white border border-gray-100">
+													<div class="font-semibold">Habit Tip</div>
+													<div class="text-sm text-gray-600 mt-2">Start small and be consistent — mark it on a calendar.</div>
+													<div class="mt-4 text-right"><button class="flip-toggle back-btn bg-gray-100 px-3 py-1 rounded-full text-xs">Back</button></div>
+												</div>
+											</div>
+										</div>
+
+										<div class="flip-card p-0" data-tip-id="16" data-category="habit" role="button" tabindex="0">
+											<div class="flip-card-inner rounded-lg overflow-hidden">
+												<div class="flip-card-front p-4 rounded-lg bg-green-50">
+													<div class="flex items-start justify-between"><div class="text-sm font-semibold">HB2</div><div class="text-sm text-gray-500">Flip to see more</div></div>
+													<div class="mt-4 font-semibold">Replace one disposable item.</div>
+													<div class="mt-4 text-right"><button class="flip-toggle bg-[#2D8A4E] text-white px-3 py-1 rounded-full text-xs">Flip →</button></div>
+												</div>
+												<div class="flip-card-back p-4 bg-white border border-gray-100">
+													<div class="font-semibold">Habit Tip</div>
+													<div class="text-sm text-gray-600 mt-2">Carry a reusable bag or bottle to reduce waste.</div>
+													<div class="mt-4 text-right"><button class="flip-toggle back-btn bg-gray-100 px-3 py-1 rounded-full text-xs">Back</button></div>
+												</div>
+											</div>
+										</div>
+
+										<div class="flip-card p-0" data-tip-id="17" data-category="habit" role="button" tabindex="0">
+											<div class="flip-card-inner rounded-lg overflow-hidden">
+												<div class="flip-card-front p-4 rounded-lg bg-green-50">
+													<div class="flex items-start justify-between"><div class="text-sm font-semibold">HB3</div><div class="text-sm text-gray-500">Flip to see more</div></div>
+													<div class="mt-4 font-semibold">Plan one eco-action each week.</div>
+													<div class="mt-4 text-right"><button class="flip-toggle bg-[#2D8A4E] text-white px-3 py-1 rounded-full text-xs">Flip →</button></div>
+												</div>
+												<div class="flip-card-back p-4 bg-white border border-gray-100">
+													<div class="font-semibold">Habit Tip</div>
+													<div class="text-sm text-gray-600 mt-2">Schedule simple actions — plant a tree, join a clean-up, or bike once weekly.</div>
+													<div class="mt-4 text-right"><button class="flip-toggle back-btn bg-gray-100 px-3 py-1 rounded-full text-xs">Back</button></div>
+												</div>
+											</div>
+										</div>
+								<!-- Tip card 02 -->
+								<div class="flip-card p-0" data-tip-id="2" data-category="mindset" role="button" tabindex="0">
+									<div class="flip-card-inner rounded-lg overflow-hidden">
+										<div class="flip-card-front p-4 rounded-lg bg-yellow-50">
+											<div class="flex items-start justify-between">
+												<div class="text-sm font-semibold">02</div>
+												<div class="text-sm text-gray-500">Flip to see more</div>
+											</div>
+											<div class="mt-4 font-semibold">Choose progress, not perfection.</div>
+											<div class="mt-4 text-right"><button class="flip-toggle bg-[#2D8A4E] text-white px-3 py-1 rounded-full text-xs">Flip →</button></div>
+										</div>
+										<div class="flip-card-back p-4 bg-white border border-gray-100">
+											<div class="font-semibold">Progress over perfection</div>
+											<div class="text-sm text-gray-600 mt-2">Small improvements every day beat waiting for perfect conditions.</div>
+											<div class="mt-4 text-right flex items-center justify-end space-x-2">
+												<button class="flip-toggle back-btn bg-gray-100 px-3 py-1 rounded-full text-xs">Back</button>
+												<button class="share-tip bg-green-50 px-3 py-1 rounded-full text-xs">Share</button>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<!-- Tip card 03 -->
+								<div class="flip-card p-0" data-tip-id="3" data-category="motivation" role="button" tabindex="0">
+									<div class="flip-card-inner rounded-lg overflow-hidden">
+										<div class="flip-card-front p-4 rounded-lg bg-blue-50">
+											<div class="flex items-start justify-between">
+												<div class="text-sm font-semibold">03</div>
+												<div class="text-sm text-gray-500">Flip to see more</div>
+											</div>
+											<div class="mt-4 font-semibold">Be the reason someone believes in good people.</div>
+											<div class="mt-4 text-right"><button class="flip-toggle bg-[#2D8A4E] text-white px-3 py-1 rounded-full text-xs">Flip →</button></div>
+										</div>
+										<div class="flip-card-back p-4 bg-white border border-gray-100">
+											<div class="font-semibold">Kindness tip</div>
+											<div class="text-sm text-gray-600 mt-2">Offer help, smile, or share a positive message — kindness spreads.</div>
+											<div class="mt-4 text-right flex items-center justify-end space-x-2">
+												<button class="flip-toggle back-btn bg-gray-100 px-3 py-1 rounded-full text-xs">Back</button>
+												<button class="share-tip bg-green-50 px-3 py-1 rounded-full text-xs">Share</button>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<!-- Tip card 04 -->
+								<div class="flip-card p-0" data-tip-id="4" data-category="mindset" role="button" tabindex="0">
+									<div class="flip-card-inner rounded-lg overflow-hidden">
+										<div class="flip-card-front p-4 rounded-lg bg-indigo-50">
+											<div class="flex items-start justify-between">
+												<div class="text-sm font-semibold">04</div>
+												<div class="text-sm text-gray-500">Flip to see more</div>
+											</div>
+											<div class="mt-4 font-semibold">You don't have to be extreme, just consistent.</div>
+											<div class="mt-4 text-right"><button class="flip-toggle bg-[#2D8A4E] text-white px-3 py-1 rounded-full text-xs">Flip →</button></div>
+										</div>
+										<div class="flip-card-back p-4 bg-white border border-gray-100">
+											<div class="font-semibold">Consistency tip</div>
+											<div class="text-sm text-gray-600 mt-2">Start with one habit and repeat it daily to build momentum.</div>
+											<div class="mt-4 text-right flex items-center justify-end space-x-2">
+												<button class="flip-toggle back-btn bg-gray-100 px-3 py-1 rounded-full text-xs">Back</button>
+												<button class="share-tip bg-green-50 px-3 py-1 rounded-full text-xs">Share</button>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<!-- Tip card 05 -->
+								<div class="flip-card p-0" data-tip-id="5" data-category="sustainability" role="button" tabindex="0">
+									<div class="flip-card-inner rounded-lg overflow-hidden">
+										<div class="flip-card-front p-4 rounded-lg bg-emerald-50">
+											<div class="flex items-start justify-between">
+												<div class="text-sm font-semibold">05</div>
+												<div class="text-sm text-gray-500">Flip to see more</div>
+											</div>
+											<div class="mt-4 font-semibold">Every choice you make, matters.</div>
+											<div class="mt-4 text-right"><button class="flip-toggle bg-[#2D8A4E] text-white px-3 py-1 rounded-full text-xs">Flip →</button></div>
+										</div>
+										<div class="flip-card-back p-4 bg-white border border-gray-100">
+											<div class="font-semibold">Choices matter</div>
+											<div class="text-sm text-gray-600 mt-2">Choose reusable, choose local, choose mindful consumption.</div>
+											<div class="mt-4 text-right flex items-center justify-end space-x-2">
+												<button class="flip-toggle back-btn bg-gray-100 px-3 py-1 rounded-full text-xs">Back</button>
+												<button class="share-tip bg-green-50 px-3 py-1 rounded-full text-xs">Share</button>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<!-- Tip card 06 -->
+								<div class="flip-card p-0" data-tip-id="6" data-category="sustainability" role="button" tabindex="0">
+									<div class="flip-card-inner rounded-lg overflow-hidden">
+										<div class="flip-card-front p-4 rounded-lg bg-pink-50">
+											<div class="flex items-start justify-between">
+												<div class="text-sm font-semibold">06</div>
+												<div class="text-sm text-gray-500">Flip to see more</div>
+											</div>
+											<div class="mt-4 font-semibold">Take care of the Earth and it will take care of you.</div>
+											<div class="mt-4 text-right"><button class="flip-toggle bg-[#2D8A4E] text-white px-3 py-1 rounded-full text-xs">Flip →</button></div>
+										</div>
+										<div class="flip-card-back p-4 bg-white border border-gray-100">
+											<div class="font-semibold">Earth care</div>
+											<div class="text-sm text-gray-600 mt-2">Plant native species and reduce chemical use to support local biodiversity.</div>
+											<div class="mt-4 text-right flex items-center justify-end space-x-2">
+												<button class="flip-toggle back-btn bg-gray-100 px-3 py-1 rounded-full text-xs">Back</button>
+												<button class="share-tip bg-green-50 px-3 py-1 rounded-full text-xs">Share</button>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<!-- Additional cards requested: 2 Habit Building + 1 Quote (all flip-enabled) -->
+								<div class="flip-card p-0" data-tip-id="12" data-category="quotes" role="button" tabindex="0">
+									<div class="flip-card-inner rounded-lg overflow-hidden">
+										<div class="flip-card-front p-4 rounded-lg bg-amber-50">
+											<div class="flex items-start justify-between"><div class="text-sm font-semibold">QT0</div><div class="text-sm text-gray-500">Flip to see more</div></div>
+											<div class="mt-4 font-semibold">"The greatest threat to our planet is the belief that someone else will save it."</div>
+											<div class="mt-4 text-right"><button class="flip-toggle bg-[#2D8A4E] text-white px-3 py-1 rounded-full text-xs">Flip →</button></div>
+										</div>
+										<div class="flip-card-back p-4 bg-white border border-gray-100">
+											<div class="font-semibold">Quote Details</div>
+											<div class="text-sm text-gray-600 mt-2">A call to personal responsibility for environmental action.</div>
+											<div class="mt-4 text-right"><button class="flip-toggle back-btn bg-gray-100 px-3 py-1 rounded-full text-xs">Back</button></div>
+										</div>
+									</div>
+								</div>
+
+								<div class="flip-card p-0" data-tip-id="13" data-category="quotes" role="button" tabindex="0">
+									<div class="flip-card-inner rounded-lg overflow-hidden">
+										<div class="flip-card-front p-4 rounded-lg bg-amber-50">
+											<div class="flex items-start justify-between"><div class="text-sm font-semibold">QT1</div><div class="text-sm text-gray-500">Flip to see more</div></div>
+											<div class="mt-4 font-semibold">"What we do now, echoes in eternity."</div>
+											<div class="mt-4 text-right"><button class="flip-toggle bg-[#2D8A4E] text-white px-3 py-1 rounded-full text-xs">Flip →</button></div>
+										</div>
+										<div class="flip-card-back p-4 bg-white border border-gray-100">
+											<div class="font-semibold">Quote Details</div>
+											<div class="text-sm text-gray-600 mt-2">A reminder that today's actions matter to the future.</div>
+											<div class="mt-4 text-right"><button class="flip-toggle back-btn bg-gray-100 px-3 py-1 rounded-full text-xs">Back</button></div>
+										</div>
+									</div>
+								</div>
+
+								<div class="flip-card p-0" data-tip-id="14" data-category="quotes" role="button" tabindex="0">
+									<div class="flip-card-inner rounded-lg overflow-hidden">
+										<div class="flip-card-front p-4 rounded-lg bg-amber-50">
+											<div class="flex items-start justify-between"><div class="text-sm font-semibold">QT2</div><div class="text-sm text-gray-500">Flip to see more</div></div>
+											<div class="mt-4 font-semibold">"We do not inherit the earth from our ancestors; we borrow it from our children."</div>
+											<div class="mt-4 text-right"><button class="flip-toggle bg-[#2D8A4E] text-white px-3 py-1 rounded-full text-xs">Flip →</button></div>
+										</div>
+										<div class="flip-card-back p-4 bg-white border border-gray-100">
+											<div class="font-semibold">Quote Details</div>
+											<div class="text-sm text-gray-600 mt-2">A reminder to act with future generations in mind.</div>
+											<div class="mt-4 text-right"><button class="flip-toggle back-btn bg-gray-100 px-3 py-1 rounded-full text-xs">Back</button></div>
+										</div>
+									</div>
+								</div>
+
+
+								<!-- Tip card 07 -->
+								<div class="flip-card p-0" data-tip-id="7" data-category="sustainability" role="button" tabindex="0">
+									<div class="flip-card-inner rounded-lg overflow-hidden">
+										<div class="flip-card-front p-4 rounded-lg bg-sky-50">
+											<div class="flex items-start justify-between">
+												<div class="text-sm font-semibold">07</div>
+												<div class="text-sm text-gray-500">Flip to see more</div>
+											</div>
+											<div class="mt-4 font-semibold">Save water, save life.</div>
+											<div class="mt-4 text-right"><button class="flip-toggle bg-[#2D8A4E] text-white px-3 py-1 rounded-full text-xs">Flip →</button></div>
+										</div>
+										<div class="flip-card-back p-4 bg-white border border-gray-100">
+											<div class="font-semibold">Water saving</div>
+											<div class="text-sm text-gray-600 mt-2">Fix leaks and use a bucket when washing to reduce unnecessary water use.</div>
+											<div class="mt-4 text-right flex items-center justify-end space-x-2">
+												<button class="flip-toggle back-btn bg-gray-100 px-3 py-1 rounded-full text-xs">Back</button>
+												<button class="share-tip bg-green-50 px-3 py-1 rounded-full text-xs">Share</button>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<!-- Tip card 08 -->
+								<div class="flip-card p-0" data-tip-id="8" data-category="motivation" role="button" tabindex="0">
+									<div class="flip-card-inner rounded-lg overflow-hidden">
+										<div class="flip-card-front p-4 rounded-lg bg-amber-50">
+											<div class="flex items-start justify-between">
+												<div class="text-sm font-semibold">08</div>
+												<div class="text-sm text-gray-500">Flip to see more</div>
+											</div>
+											<div class="mt-4 font-semibold">Be the light that inspires change.</div>
+											<div class="mt-4 text-right"><button class="flip-toggle bg-[#2D8A4E] text-white px-3 py-1 rounded-full text-xs">Flip →</button></div>
+										</div>
+										<div class="flip-card-back p-4 bg-white border border-gray-100">
+											<div class="font-semibold">Inspire change</div>
+											<div class="text-sm text-gray-600 mt-2">Share small wins and encourage others to try simple sustainable actions.</div>
+											<div class="mt-4 text-right flex items-center justify-end space-x-2">
+												<button class="flip-toggle back-btn bg-gray-100 px-3 py-1 rounded-full text-xs">Back</button>
+												<button class="share-tip bg-green-50 px-3 py-1 rounded-full text-xs">Share</button>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<!-- Tip card 09 -->
+								<div class="flip-card p-0" data-tip-id="9" data-category="sustainability" role="button" tabindex="0">
+									<div class="flip-card-inner rounded-lg overflow-hidden">
+										<div class="flip-card-front p-4 rounded-lg bg-emerald-50">
+											<div class="flex items-start justify-between">
+												<div class="text-sm font-semibold">09</div>
+												<div class="text-sm text-gray-500">Flip to see more</div>
+											</div>
+											<div class="mt-4 font-semibold">A better planet starts with you.</div>
+											<div class="mt-4 text-right"><button class="flip-toggle bg-[#2D8A4E] text-white px-3 py-1 rounded-full text-xs">Flip →</button></div>
+										</div>
+										<div class="flip-card-back p-4 bg-white border border-gray-100">
+											<div class="font-semibold">Start small</div>
+											<div class="text-sm text-gray-600 mt-2">Pick one daily habit to swap for an eco-friendly option and stick with it for a month.</div>
+											<div class="mt-4 text-right flex items-center justify-end space-x-2">
+												<button class="flip-toggle back-btn bg-gray-100 px-3 py-1 rounded-full text-xs">Back</button>
+												<button class="share-tip bg-green-50 px-3 py-1 rounded-full text-xs">Share</button>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+								<div class="p-4 bg-green-50 rounded-lg"> 
+									<div class="font-semibold">How It Works</div>
+									<div class="text-sm text-gray-500 mt-2">Read the front, flip the card, apply it to your daily life.</div>
+								</div>
+								<div class="p-4 bg-white rounded-lg border border-gray-100">
+									<div class="font-semibold">Share Positivity</div>
+									<div class="text-sm text-gray-500 mt-2">Inspire others by sharing these tips.</div>
+								</div>
+							</div>
+						</div>
+
+
+
+						<!-- Right sidebar -->
+						<div class="space-y-4">
+							<div class="p-4 bg-white rounded-lg border border-gray-100">
+								<div class="text-sm text-gray-500">Daily Quote</div>
+								<div class="mt-3 font-semibold">"The earth does not belong to us; we belong to the earth."</div>
+								<div class="text-xs text-gray-400 mt-2">- Native American Proverb</div>
+							</div>
+
+							<div class="p-4 bg-white rounded-lg border border-gray-100">
+								<div class="text-sm text-gray-500">Positive Reminder</div>
+								<div class="mt-3">You are doing great! Keep going, your future self is proud of you.</div>
+							</div>
+
+							<div class="p-4 bg-white rounded-lg border border-gray-100">
+								<div class="flex items-center justify-between">
+									<div>
+										<div class="text-sm text-gray-500">Weekly Challenge</div>
+										<div class="font-semibold">Go Plastic-Free for a Week</div>
+										<div class="text-xs text-gray-400">2 days left</div>
+									</div>
+									<div class="text-right">
+										<div class="text-xs text-gray-500">Progress</div>
+										<div class="w-32 bg-green-100 h-2 rounded-full mt-2 overflow-hidden"><div class="bg-[#2D8A4E] h-2" style="width:60%"></div></div>
+										<div class="text-sm text-gray-600 mt-1">4 / 7 days</div>
+									</div>
+								</div>
+								<div class="mt-3 text-right"><button class="bg-[#2D8A4E] text-white px-3 py-1 rounded-lg text-xs">View Challenge</button></div>
+							</div>
+
+							<div class="p-4 bg-white rounded-lg border border-gray-100">
+								<div class="text-sm text-gray-500">Tips Categories</div>
+								<ul class="mt-3 text-sm space-y-2">
+									<li class="flex items-center justify-between"><span>Motivation</span><span class="text-gray-400">12</span></li>
+									<li class="flex items-center justify-between"><span>Sustainability</span><span class="text-gray-400">15</span></li>
+									<li class="flex items-center justify-between"><span>Mindset</span><span class="text-gray-400">10</span></li>
+									<li class="flex items-center justify-between"><span>Habit Building</span><span class="text-gray-400">14</span></li>
+									<li class="flex items-center justify-between"><span>Quotes</span><span class="text-gray-400">8</span></li>
+								</ul>
+							</div>
+
+							<div class="p-4 bg-white rounded-lg border border-gray-100 text-center">
+								<div class="text-sm text-gray-500">Your Streak</div>
+								<div class="mt-3 font-bold text-2xl">7 days</div>
+								<div class="w-16 h-16 rounded-full border-4 border-[#2D8A4E] mx-auto mt-3 flex items-center justify-center">7</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
+	</div>
+
+<script>
+	try{ if(window.__greensteps_demo){ document.getElementById('demoBanner').classList.remove('hidden'); } }catch(e){}
+	try{ const lb=document.getElementById('logoutBtn'); if(lb){ lb.addEventListener('click', ()=>{ localStorage.removeItem('greensteps_current'); window.location.href='login.html'; }); } }catch(e){}
+	(function(){ try{ const links=document.querySelectorAll('.nav-link'); const current=(location.pathname.split('/').pop()||'tips.html').toLowerCase(); links.forEach(a=>{ const href=(a.getAttribute('href')||'').split('/').pop().toLowerCase(); if(href===current){ a.classList.add('bg-[#2D8A4E]','text-white','font-semibold'); } else { a.classList.remove('bg-[#2D8A4E]','text-white','font-semibold'); } }); }catch(e){} })();
+
+	// Flip card handlers with JS-only fallback and card click support
+	(function(){
+		try{
+			const cards = document.querySelectorAll('.flip-card');
+			// initialize: ensure front visible, back hidden
+			cards.forEach(card=>{
+				const front = card.querySelector('.flip-card-front');
+				const back = card.querySelector('.flip-card-back');
+				if(front) front.style.display = 'block';
+				if(back) back.style.display = 'none';
+				card.classList.remove('is-flipped');
+			});
+
+			function setCardFlipped(card, flipped){
+				if(!card) return;
+				const front = card.querySelector('.flip-card-front');
+				const back = card.querySelector('.flip-card-back');
+				if(flipped){
+					card.classList.add('is-flipped');
+					if(front) front.style.display = 'none';
+					if(back) back.style.display = 'block';
+				}else{
+					card.classList.remove('is-flipped');
+					if(front) front.style.display = 'block';
+					if(back) back.style.display = 'none';
+				}
+			}
+
+			// toggle via flip buttons
+			document.querySelectorAll('.flip-toggle').forEach(btn=>{
+				btn.addEventListener('click', (e)=>{
+					e.stopPropagation();
+					const card = e.currentTarget.closest('.flip-card');
+					if(!card) return;
+					const willBe = !card.classList.contains('is-flipped');
+					setCardFlipped(card, willBe);
+					try{ const tipId = card.getAttribute('data-tip-id'); if(willBe && tipId) { markTipViewed(tipId); refreshViewedUI(); } }catch(e){}
+				});
+			});
+
+			// clicking the card (but not the inner buttons) flips it
+			cards.forEach(card=>{
+				card.addEventListener('click', (e)=>{
+					if(e.target.closest('.flip-toggle') || e.target.closest('.share-tip')) return;
+					const willBe = !card.classList.contains('is-flipped');
+					setCardFlipped(card, willBe);
+					try{ const tipId = card.getAttribute('data-tip-id'); if(willBe && tipId) { markTipViewed(tipId); refreshViewedUI(); } }catch(e){}
+				});
+				// keyboard support: Enter/Space flips focused card
+				card.addEventListener('keydown', (e)=>{
+					if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); const willBe = !card.classList.contains('is-flipped'); setCardFlipped(card, willBe); try{ const tipId = card.getAttribute('data-tip-id'); if(willBe && tipId) { markTipViewed(tipId); refreshViewedUI(); } }catch(e){} }
+				});
+			});
+		}catch(e){console.warn(e)}
+	})();
+
+	// User helpers and viewed tips persistence
+	function getCurrentUser(){ try{ const cur=JSON.parse(localStorage.getItem('greensteps_current')||'null'); if(cur){ window.__greensteps_demo=false; return cur;} window.__greensteps_demo=true; return null; }catch(e){ window.__greensteps_demo=true; return null; } }
+	function userKey(base){ const u=getCurrentUser(); if(u && u.id) return `${base}_${u.id}`; return `${base}_demo`; }
+
+	function loadViewedTips(){ const k=userKey('greensteps_tips_viewed'); if(!k) return []; try{ return JSON.parse(localStorage.getItem(k)||'[]'); }catch(e){ return []; } }
+	function saveViewedTips(arr){ const k=userKey('greensteps_tips_viewed'); if(!k) return; localStorage.setItem(k, JSON.stringify(arr||[])); }
+	function markTipViewed(id){ const k=userKey('greensteps_tips_viewed'); if(!k) return; const all = loadViewedTips(); if(!all.includes(id)){ all.push(id); saveViewedTips(all); } }
+	function refreshViewedUI(){ const viewed = loadViewedTips(); document.querySelectorAll('.flip-card').forEach(card=>{ const id = card.getAttribute('data-tip-id'); const btn = card.querySelector('.flip-toggle'); if(id && viewed.includes(id)){ if(btn) btn.textContent = 'Viewed'; card.classList.add('viewed'); } else { if(btn) btn.textContent = 'Flip →'; card.classList.remove('viewed'); } }); }
+
+	// Init
+	(function(){ try{ const cur=getCurrentUser(); if(cur){ try{ document.getElementById('demoBanner')?.classList.add('hidden'); }catch(e){} } refreshViewedUI(); }catch(e){} })();
+
+	// Load persisted settings (dark mode) and listen for changes
+	(function(){
+		try{
+			const k = userKey('greensteps_settings');
+			const prefs = JSON.parse(localStorage.getItem(k)||'{}');
+			if(prefs.dark) document.documentElement.classList.add('dark-mode'); else document.documentElement.classList.remove('dark-mode');
+			window.addEventListener('storage', (e)=>{ try{ if(e.key.indexOf('greensteps_settings_')!==0) return; const p = JSON.parse(localStorage.getItem(e.key)||'{}'); if(p.dark) document.documentElement.classList.add('dark-mode'); else document.documentElement.classList.remove('dark-mode'); }catch(err){} });
+		}catch(e){console.warn(e)}
+	})();
+
+	// Filter buttons: show/hide tip cards by category
+	(function(){ try{
+		const buttons = document.querySelectorAll('.filter-btn');
+		const cards = document.querySelectorAll('.flip-card');
+			function applyFilter(cat){ cards.forEach(c=>{ const cardCat = c.getAttribute('data-category')||''; if(cat==='all' || cardCat===cat){ c.style.display=''; } else { c.style.display='none'; } }); }
+		buttons.forEach(b=>{ b.addEventListener('click', ()=>{ buttons.forEach(x=>x.classList.remove('active')); b.classList.add('active'); applyFilter(b.getAttribute('data-filter')||'all'); }); });
+		// set initial active state
+		const first = document.querySelector('.filter-btn[data-filter="all"]'); if(first) first.classList.add('active');
+		applyFilter('all');
+	}catch(e){console.warn(e)} })();
+
+	// Share tip: copy tip text to clipboard
+	(function(){ try{
+		document.addEventListener('click', function(e){ const s = e.target.closest('.share-tip'); if(!s) return; const card = s.closest('.flip-card'); if(!card) return; const back = card.querySelector('.flip-card-back'); const txt = back ? back.innerText.replace(/Back|Share/g,'').trim() : '';
+				if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(()=>{ s.textContent='Copied'; setTimeout(()=>s.textContent='Share',1500); }).catch(()=>{ alert('Copy failed — try selecting the text manually.'); }); }
+		});
+	}catch(e){console.warn(e)} })();
+</script>
+</body>
+</html>
+

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GreenSteps - Checklist</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style> @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap'); body{font-family:Poppins, sans-serif}</style>
+  <style>
+    .dark-mode { background-color: #071024; color: #e6eef6; }
+    .dark-mode aside { background-color: #072018 !important; color: #cfe8d0; }
+    .dark-mode .bg-white { background-color: #071021 !important; border-color: #13303a !important; color: #d1d5db; }
+    .dark-mode .text-gray-500 { color: #9ca3af !important; }
+    .dark-mode .border-gray-100 { border-color: rgba(255,255,255,0.06) !important; }
+  </style>
+</head>
+<body class="bg-[#F8FBF8]">
+  <div class="min-h-screen flex">
+    <aside class="w-64 bg-[#1E5E34] text-white p-6">
+      <div class="flex items-center space-x-3 mb-8">
+        <i class="fa-solid fa-recycle text-2xl text-emerald-400"></i>
+        <a href="dashboard.html" class="font-bold text-xl tracking-wider">GREENSTEPS</a>
+      </div>
+      <nav class="space-y-2">
+        <a href="dashboard.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-chart-pie w-5 text-lg"></i> <span>Dashboard</span>
+        </a>
+        <a href="habits.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-repeat w-5 text-lg"></i> <span>My Habits</span>
+        </a>
+        <a href="goals.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-bullseye w-5 text-lg"></i> <span>Goals</span>
+        </a>
+        <a href="calendar.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-calendar-days w-5 text-lg"></i> <span>Calendar</span>
+        </a>
+        <a href="ecoquiz.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-lightbulb w-5 text-lg"></i> <span>Eco Quiz</span>
+        </a>
+        <a href="progress.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-chart-line w-5 text-lg"></i> <span>Progress</span>
+        </a>
+        <a href="checklist.html" class="nav-link flex items-center space-x-3 bg-[#2D8A4E] text-white px-4 py-3 rounded-xl font-semibold transition-all shadow-sm">
+          <i class="fa-solid fa-list-check w-5 text-lg"></i> <span>Checklist</span>
+        </a>
+        <a href="tips.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-quote-left w-5 text-lg"></i> <span>Tips</span>
+        </a>
+        <a href="profile.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-user w-5 text-lg"></i> <span>Profile</span>
+        </a>
+        <a href="settings.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-gear w-5 text-lg"></i> <span>Settings</span>
+        </a>
+      </nav>
+      <div class="p-6">
+        <button id="logoutBtn" class="w-full flex items-center space-x-3 text-emerald-200 hover:text-white px-4 py-3 rounded-xl hover:bg-red-900/20 transition-all font-medium">
+          <i class="fa-solid fa-right-from-bracket text-lg"></i> <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="flex-1 p-8">
+      <header class="mb-6">
+        <h1 class="text-2xl font-bold">Checklist</h1>
+        <p class="text-sm text-gray-500">Complete daily eco tasks</p>
+      </header>
+
+      <div id="demoBanner" class="hidden w-full mt-2 mb-4 px-4 py-2 rounded-lg bg-yellow-50 border border-yellow-100 text-sm text-yellow-800">Viewing demo data — <a href="signup.html" class="underline font-semibold">Sign up</a> to save your own data.</div>
+
+      <div class="w-full">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <!-- Top summary cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            <div class="p-4 bg-emerald-50 rounded-lg">
+              <div class="text-sm text-gray-600">Today's Progress</div>
+              <div class="mt-2 font-bold text-2xl"><span id="progressDone">0</span> / <span id="progressTotal">0</span></div>
+              <div class="w-full bg-green-100 rounded-full h-2 mt-3 overflow-hidden">
+                <div id="progressBarInner" class="bg-[#2D8A4E] h-2 rounded-full" style="width:0%"></div>
+              </div>
+            </div>
+            <div class="p-4 bg-white rounded-lg border border-gray-100">
+              <div class="text-sm text-gray-600">Current Streak</div>
+              <div class="mt-2 font-bold text-2xl">7 <span class="text-sm text-gray-400">days</span></div>
+            </div>
+            <div class="p-4 bg-white rounded-lg border border-gray-100">
+              <div class="text-sm text-gray-600">Total Completed</div>
+              <div class="mt-2 font-bold text-2xl"><span id="totalCompleted">0</span></div>
+              <div class="text-xs text-green-600 mt-1">↑ 15% from last month</div>
+            </div>
+            <div class="p-4 bg-white rounded-lg border border-gray-100 flex items-center justify-between">
+              <div>
+                <div class="text-sm text-gray-600">CO₂ Saved</div>
+                <div class="mt-2 font-bold text-2xl"><span id="co2Saved">0.0</span> kg</div>
+              </div>
+              <button id="openAddTaskTop" class="bg-[#2D8A4E] text-white px-3 py-2 rounded-lg">+ Add Task</button>
+            </div>
+          </div>
+
+          <!-- Main content: checklist + sidebar -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+            <!-- Left: tasks list -->
+            <div class="lg:col-span-2 bg-white p-4 rounded-xl border border-gray-100">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-semibold">Today's Checklist</h2>
+                <div class="text-sm text-gray-500">May 24, 2025</div>
+              </div>
+
+              <div id="addTaskForm" class="mb-4 p-3 bg-gray-50 rounded-lg border border-gray-100 hidden">
+                <div class="mb-2"><input id="newTaskTitle" class="w-full p-3 border rounded" placeholder="Task title (e.g. Use reusable bag)"></div>
+                <div class="mb-2"><input id="newTaskNotes" class="w-full p-3 border rounded" placeholder="Optional notes"></div>
+                <div class="flex items-center space-x-2">
+                  <input id="newTaskPoints" type="number" min="0" value="10" class="w-24 p-2 border rounded" />
+                  <select id="newTaskCategory" class="p-2 border rounded">
+                    <option value="Daily Habits">Daily Habits</option>
+                    <option value="Waste & Recycling">Waste & Recycling</option>
+                    <option value="Energy & Water">Energy & Water</option>
+                    <option value="Transport">Transport</option>
+                  </select>
+                  <button id="addTaskBtn" class="bg-[#2D8A4E] text-white px-4 py-2 rounded">Add</button>
+                  <button id="cancelAddTask" class="px-4 py-2 rounded border">Cancel</button>
+                </div>
+              </div>
+
+              <div class="flex items-center space-x-2 mb-4">
+                <button class="px-3 py-1 bg-green-50 text-green-700 rounded-full text-xs">All</button>
+                <button class="px-3 py-1 bg-white border text-xs rounded-full">Daily Habits</button>
+                <button class="px-3 py-1 bg-white border text-xs rounded-full">Waste & Recycling</button>
+                <button class="px-3 py-1 bg-white border text-xs rounded-full">Energy & Water</button>
+                <button class="px-3 py-1 bg-white border text-xs rounded-full">Transport</button>
+              </div>
+
+              <ul id="tasksList" class="space-y-3"></ul>
+
+              <div class="mt-4 flex items-center justify-between">
+                <div id="completedMessage" class="text-sm text-green-600">Great job! You've completed 0 tasks today!</div>
+                <button id="markAllBtn" class="bg-[#2D8A4E] text-white px-4 py-2 rounded-lg">Mark All Completed</button>
+              </div>
+            </div>
+
+            <!-- Right sidebar -->
+            <div class="bg-white p-4 rounded-xl border border-gray-100 space-y-4">
+              <div class="text-center">
+                <div class="text-sm text-gray-500">Completion Breakdown</div>
+                <div class="mt-3">
+                  <svg viewBox="0 0 36 36" class="w-24 h-24 mx-auto">
+                    <path d="M18 2.0845a15.9155 15.9155 0 1 0 0 31.831 15.9155 15.9155 0 1 0 0-31.831" fill="#e6f7ee"/>
+                    <path id="donutPath" d="M18 2.0845a15.9155 15.9155 0 1 0 0 31.831 15.9155 15.9155 0 1 0 0-31.831" fill="none" stroke="#2D8A4E" stroke-width="2" stroke-dasharray="0 100" stroke-linecap="round"/>
+                    <text id="donutPercentText" x="18" y="20" class="text-sm" text-anchor="middle" font-size="6" fill="#2d2d2d">0%</text>
+                  </svg>
+                </div>
+              </div>
+
+              <div>
+                <div class="text-sm text-gray-500">Your Streak Calendar</div>
+                <div class="grid grid-cols-7 gap-1 mt-2 text-center text-xs">
+                  <!-- simple calendar mockup -->
+                  <div class="p-2 text-gray-400">Mon</div>
+                  <div class="p-2 text-gray-400">Tue</div>
+                  <div class="p-2 text-gray-400">Wed</div>
+                  <div class="p-2 text-gray-400">Thu</div>
+                  <div class="p-2 text-gray-400">Fri</div>
+                  <div class="p-2 text-gray-400">Sat</div>
+                  <div class="p-2 text-gray-400">Sun</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="text-sm text-gray-500">Upcoming Tasks</div>
+                <ul class="mt-2 space-y-2 text-sm">
+                  <li class="flex items-center justify-between"><div>Take Eco Quiz</div><div class="text-gray-400">10:00 AM</div></li>
+                  <li class="flex items-center justify-between"><div>Water Plants</div><div class="text-gray-400">04:00 PM</div></li>
+                  <li class="flex items-center justify-between"><div>Community Clean-up</div><div class="text-gray-400">Sat, May 25</div></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+<script>
+  // common helpers
+  function getCurrentUser(){ try{ const cur = JSON.parse(localStorage.getItem('greensteps_current')||'null'); if(cur){ window.__greensteps_demo = false; return cur; } window.__greensteps_demo = true; return { id: 'demo', name: 'Guest' }; }catch(e){ window.__greensteps_demo = true; return { id: 'demo', name: 'Guest' }; } }
+  function userKey(base){ const u=getCurrentUser(); if(!u) return null; return base + '_' + (u.id||'demo'); }
+
+  // Checklist storage
+  function readChecklist(){ const k = userKey('greensteps_checklist'); if(!k) return []; try{ return JSON.parse(localStorage.getItem(k) || '[]'); }catch(e){ return []; } }
+  function saveChecklist(list){ const k = userKey('greensteps_checklist'); if(!k) return; localStorage.setItem(k, JSON.stringify(list)); }
+
+  function seedChecklistIfEmpty(){ const existing = readChecklist(); if(existing.length>0) return; const sample = [
+    { id: Date.now()+1, title: 'Used Reusable Bottle', notes: 'Avoid single-use plastic bottles.', category: 'Daily Habits', points: 10, done: true },
+    { id: Date.now()+2, title: 'Walked or Biked Instead of Using Car', notes: 'Reduce carbon footprint.', category: 'Transport', points: 15, done: true },
+    { id: Date.now()+3, title: 'Recycled Waste', notes: 'Keep our environment clean.', category: 'Waste & Recycling', points: 10, done: true },
+    { id: Date.now()+4, title: 'No Plastic Bag', notes: 'Say no to plastic.', category: 'Daily Habits', points: 10, done: false }
+  ]; saveChecklist(sample); }
+
+  // render list
+  function renderChecklist(){ const listEl = document.getElementById('tasksList'); listEl.innerHTML = ''; const tasks = readChecklist(); tasks.forEach(t=>{
+    const li = document.createElement('li'); li.className = 'flex items-center justify-between p-3 rounded-lg hover:bg-gray-50';
+    li.innerHTML = `
+      <div class="flex items-start space-x-3">
+        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-600"><i class="fa-solid fa-seedling"></i></div>
+        <div>
+          <div class="font-semibold">${escapeHtml(t.title)}</div>
+          <div class="text-xs text-gray-500">${escapeHtml(t.notes||'')}</div>
+        </div>
+      </div>
+      <div class="flex items-center space-x-3">
+        <div class="text-xs px-2 py-1 bg-green-50 text-green-700 rounded-full">${escapeHtml(t.category||'')}</div>
+        <div class="text-sm text-gray-600">+${t.points || 0} pts</div>
+        <input type="checkbox" data-id="${t.id}" class="w-5 h-5 text-green-600 taskToggle" ${t.done? 'checked':''} />
+        <button data-id="${t.id}" class="delTask text-red-500 text-sm ml-2">Delete</button>
+      </div>
+    `;
+    listEl.appendChild(li);
+  });
+
+  // attach handlers
+  document.querySelectorAll('.taskToggle').forEach(ch=> ch.addEventListener('change', e=>{
+    const id = e.target.dataset.id; let tasks = readChecklist(); const idx = tasks.findIndex(x=>String(x.id)===String(id)); if(idx>-1){ tasks[idx].done = e.target.checked; saveChecklist(tasks);
+      // also sync to habits list when titles match
+      try{
+        const k = userKey('greensteps_habits'); if(k){ const raw = localStorage.getItem(k)||'[]'; let habits = JSON.parse(raw);
+          let changed=false; habits = (habits||[]).map(h=>{ if((h.title||'').toLowerCase().trim() === (tasks[idx].title||'').toLowerCase().trim()){ changed=true; return Object.assign({}, h, { done: tasks[idx].done }); } return h; });
+          if(changed){ localStorage.setItem(k, JSON.stringify(habits)); }
+        }
+      }catch(er){}
+      updateSummary(); }
+  }));
+  document.querySelectorAll('.delTask').forEach(b=> b.addEventListener('click', e=>{
+    const id = e.target.dataset.id; let tasks = readChecklist(); tasks = tasks.filter(x=>String(x.id)!==String(id)); saveChecklist(tasks); renderChecklist(); updateSummary();
+  }));
+  updateSummary(); }
+
+  function escapeHtml(s){ return String(s||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+
+  // update summary / donut
+  function updateSummary(){ const tasks = readChecklist(); const total = tasks.length; const done = tasks.filter(t=>t.done).length; const percent = total? Math.round(done/total*100) : 0;
+    document.getElementById('progressDone').textContent = done; document.getElementById('progressTotal').textContent = total; document.getElementById('progressBarInner').style.width = percent+'%';
+    document.getElementById('totalCompleted').textContent = done; document.getElementById('co2Saved').textContent = (done * 0.5).toFixed(1);
+    document.getElementById('completedMessage').textContent = `Great job! You've completed ${done} tasks today!`;
+    const donut = document.getElementById('donutPath'); if(donut){ donut.setAttribute('stroke-dasharray', percent + ' ' + (100-percent)); }
+    const txt = document.getElementById('donutPercentText'); if(txt) txt.textContent = percent + '%';
+  }
+
+  // UI wiring for add form
+  function showAddForm(){ document.getElementById('addTaskForm').classList.remove('hidden'); }
+  function hideAddForm(){ document.getElementById('addTaskForm').classList.add('hidden'); }
+
+  document.addEventListener('DOMContentLoaded', ()=>{
+    try{ if(window.__greensteps_demo){ document.getElementById('demoBanner').classList.remove('hidden'); } }catch(e){}
+    try{ const lb=document.getElementById('logoutBtn'); if(lb){ lb.addEventListener('click', ()=>{ localStorage.removeItem('greensteps_current'); window.location.href='login.html'; }); } }catch(e){}
+    (function(){ try{ const links=document.querySelectorAll('.nav-link'); const current=(location.pathname.split('/').pop()||'checklist.html').toLowerCase(); links.forEach(a=>{ const href=(a.getAttribute('href')||'').split('/').pop().toLowerCase(); if(href===current){ a.classList.add('bg-[#2D8A4E]','text-white','font-semibold'); } else { a.classList.remove('bg-[#2D8A4E]','text-white','font-semibold'); } }); }catch(e){} })();
+
+    seedChecklistIfEmpty(); renderChecklist(); updateSummary();
+
+    // open add form top button
+    const openTop = document.getElementById('openAddTaskTop'); if(openTop) openTop.addEventListener('click', ()=> showAddForm());
+    const cancelAdd = document.getElementById('cancelAddTask'); if(cancelAdd) cancelAdd.addEventListener('click', ()=> hideAddForm());
+    const addBtn = document.getElementById('addTaskBtn'); if(addBtn) addBtn.addEventListener('click', ()=>{
+      const title = document.getElementById('newTaskTitle').value.trim(); if(!title) return alert('Enter a task title'); const notes = document.getElementById('newTaskNotes').value.trim(); const points = parseInt(document.getElementById('newTaskPoints').value||0,10); const category = document.getElementById('newTaskCategory').value;
+      const tasks = readChecklist(); tasks.push({ id: Date.now(), title, notes, category, points, done: false }); saveChecklist(tasks); document.getElementById('newTaskTitle').value=''; document.getElementById('newTaskNotes').value=''; hideAddForm(); renderChecklist(); updateSummary();
+    });
+
+    // mark all
+    const markAll = document.getElementById('markAllBtn'); if(markAll) markAll.addEventListener('click', ()=>{
+      const tasks = readChecklist(); const all = tasks.map(t=>Object.assign({}, t, { done: true })); saveChecklist(all); renderChecklist(); updateSummary();
+    });
+  });
+
+  // apply dark mode on load
+  (function applyDark(){ try{ const cur = JSON.parse(localStorage.getItem('greensteps_current')||'null'); const id = cur ? cur.id : 'demo'; const prefs = JSON.parse(localStorage.getItem('greensteps_settings_'+id)||'{}'); if(prefs.dark) document.documentElement.classList.add('dark-mode'); else document.documentElement.classList.remove('dark-mode'); }catch(e){} })();
+  // sync across tabs: listen for storage changes
+  window.addEventListener('storage', (e)=>{
+    try{
+      if(!e.key) return;
+      if(e.key.indexOf('greensteps_checklist_')===0){ renderChecklist(); updateSummary(); }
+      if(e.key.indexOf('greensteps_settings_')===0){ const cur = JSON.parse(localStorage.getItem('greensteps_current')||'null'); const id = cur ? cur.id : 'demo'; const prefs = JSON.parse(localStorage.getItem('greensteps_settings_'+id)||'{}'); if(prefs.dark) document.documentElement.classList.add('dark-mode'); else document.documentElement.classList.remove('dark-mode'); }
+    }catch(er){ }
+  });
+</script>
+</body>
+</html>

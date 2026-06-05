@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenSteps - Sign Up</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body { 
+            font-family: 'Poppins', sans-serif; 
+        }
+        html, body {
+            margin: 0 !important;
+            padding: 0 !important;
+            height: 100%;
+            width: 100%;
+            overflow: auto;
+        }
+                .left-bg-image {
+                    position: absolute;
+                    inset: 0;
+                    background-image: url('./tree2.avif');
+                    background-repeat: no-repeat;
+                    background-size: cover;
+                    background-position: 30% 50%;
+                    mix-blend-mode: normal;
+                    opacity: 1;
+                    pointer-events: none;
+                    animation: panBg 22s ease-in-out infinite;
+                    z-index: 0;
+                }
+
+                @keyframes panBg {
+                    0% { background-position: 30% 50%; }
+                    50% { background-position: 70% 50%; }
+                    100% { background-position: 30% 50%; }
+                }
+    </style>
+    <style>
+        .dark-mode { background-color: #071024; color: #e6eef6; }
+        .dark-mode .left-bg-image { filter: brightness(0.6) saturate(0.8); }
+        .dark-mode .bg-white { background-color: #071021 !important; color: #d1d5db; }
+        .dark-mode .text-gray-500 { color: #9ca3af !important; }
+    </style>
+</head>
+<body class="bg-white">
+
+    <div class="w-full h-screen flex flex-col md:flex-row">
+        
+        <div class="w-full md:w-1/2 flex flex-col justify-between items-center text-center relative h-full p-12 md:p-20 bg-cover bg-center">
+            <div class="left-bg-image"></div>
+            <div class="absolute inset-0" style="background: linear-gradient(to bottom, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.45) 100%); z-index:10;"></div>
+            
+            <div class="mt-12 z-30">
+                <div class="flex justify-center mb-4">
+                    <div class="text-[#2D8A4E]" style="font-size:90px; line-height:1;">
+                        <i class="fa-solid fa-recycle"></i>
+                    </div>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-black tracking-tight text-white" style="text-shadow:0 8px 24px rgba(0,0,0,0.6);">
+                    GREEN<span class="text-[#0de589]">STEPS</span>
+                </h1>
+                <p class="text-base md:text-lg font-medium tracking-wide mt-3" style="color:rgba(255, 255, 255, 0.95); text-shadow:0 6px 18px rgba(0,0,0,0.5);">Daily Eco Habits & Goal Tracker</p>
+            </div>
+
+            <div class="w-full z-30 flex flex-col items-center">
+                <h2 class="text-3xl md:text-5xl font-bold text-white" style="text-shadow:0 8px 24px rgba(0,0,0,0.6);">Join GreenSteps</h2>
+                <p class="text-base md:text-lg font-medium mt-2 mb-8" style="color:rgba(255,255,255,0.95); text-shadow:0 6px 18px rgba(0,0,0,0.45);">Create your account and start tracking eco-friendly habits.</p>
+            </div>
+        </div>
+
+        <div class="w-full md:w-1/2 p-12 md:p-24 flex flex-col justify-center bg-white h-full border-t md:border-t-0 md:border-l border-gray-100">
+            
+            <div class="max-w-lg w-full mx-auto">
+                
+                <div class="mb-10 text-center md:text-left">
+                    <h2 class="text-4xl font-bold text-gray-800">Create Account</h2>
+                    <p class="text-gray-500 mt-2 text-base">Sign up to begin your eco journey.</p>
+                </div>
+
+                <form id="signupForm" class="space-y-6 w-full" onsubmit="handleSignup(event)">
+                    
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Full name</label>
+                        <div class="relative flex items-center">
+                            <span class="absolute left-4 text-gray-400 text-lg">
+                                <i class="fa-regular fa-user"></i>
+                            </span>
+                            <input type="text" placeholder="Your full name" 
+                                class="w-full pl-12 pr-4 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-[#2D8A4E] focus:bg-white text-base text-gray-700 placeholder-gray-400/80 transition-all">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Email</label>
+                        <div class="relative flex items-center">
+                            <span class="absolute left-4 text-gray-400 text-lg">
+                                <i class="fa-regular fa-envelope"></i>
+                            </span>
+                            <input type="email" placeholder="you@example.com" 
+                                class="w-full pl-12 pr-4 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-[#2D8A4E] focus:bg-white text-base text-gray-700 placeholder-gray-400/80 transition-all">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Password</label>
+                        <div class="relative flex items-center">
+                            <span class="absolute left-4 text-gray-400 text-lg">
+                                <i class="fa-solid fa-lock"></i>
+                            </span>
+                            <input type="password" placeholder="Create a password" 
+                                class="w-full pl-12 pr-4 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-[#2D8A4E] focus:bg-white text-base text-gray-700 placeholder-gray-400/80 transition-all">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Confirm Password</label>
+                        <div class="relative flex items-center">
+                            <span class="absolute left-4 text-gray-400 text-lg">
+                                <i class="fa-solid fa-lock"></i>
+                            </span>
+                            <input type="password" placeholder="Confirm password" 
+                                class="w-full pl-12 pr-4 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-[#2D8A4E] focus:bg-white text-base text-gray-700 placeholder-gray-400/80 transition-all">
+                        </div>
+                    </div>
+
+                    <div class="flex items-center text-sm pt-2">
+                        <label class="flex items-center text-gray-600 cursor-pointer text-base select-none">
+                            <input type="checkbox" class="w-4 h-4 accent-[#2D8A4E] mr-2">
+                            I agree to the terms and privacy policy
+                        </label>
+                    </div>
+
+                    <button type="submit" 
+                        class="w-full bg-[#2D8A4E] hover:bg-[#236d3d] text-white font-bold py-4 rounded-xl shadow-md uppercase tracking-wider text-base mt-6 transition-all">
+                        Create Account
+                    </button>
+                    <div id="signupMessage" class="mt-3 text-sm text-red-600"></div>
+                </form>
+
+                
+
+                <div class="text-center md:text-left mt-10 text-base text-gray-500">
+                    Already have an account? 
+                    <a href="login.html" class="text-[#2D8A4E] font-semibold hover:underline ml-1">Log in</a>
+                    <span class="mx-2 text-gray-400">·</span>
+                    <a href="about.html" class="text-[#2D8A4E] font-semibold hover:underline ml-1">About Us</a>
+                </div>
+    
+                                </div>
+
+                        </div>
+                </div>
+
+        </div>
+        <script>
+    // Clipboard copy handler for phone input
+    document.addEventListener('click', function(ev){
+        if(ev.target && ev.target.id === 'copyPhoneBtn'){
+            const phone = document.getElementById('phoneInput').value.trim();
+            const msg = document.getElementById('phoneCopyMsg');
+            if(!phone){
+                msg.textContent = 'Enter a number first.';
+                msg.classList.remove('hidden');
+                setTimeout(()=> msg.classList.add('hidden'), 2000);
+                return;
+            }
+            if(navigator.clipboard && navigator.clipboard.writeText){
+                navigator.clipboard.writeText(phone).then(()=>{
+                    msg.textContent = 'Number copied to clipboard.';
+                    msg.classList.remove('hidden');
+                    setTimeout(()=> msg.classList.add('hidden'), 2000);
+                });
+            } else {
+                const el = document.getElementById('phoneInput');
+                el.select();
+                document.execCommand('copy');
+                msg.textContent = 'Number copied to clipboard.';
+                msg.classList.remove('hidden');
+                setTimeout(()=> msg.classList.add('hidden'), 2000);
+            }
+        }
+    });
+</script>
+</html>
+<script>
+async function sha256hex(msg){
+    const enc = new TextEncoder();
+    const buf = await crypto.subtle.digest('SHA-256', enc.encode(msg));
+    return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+function readUsers(){
+    try{ return JSON.parse(localStorage.getItem('greensteps_users')||'[]'); }catch(e){ return []; }
+}
+
+function saveUsers(u){ localStorage.setItem('greensteps_users', JSON.stringify(u)); }
+
+async function handleSignup(e){
+    e.preventDefault();
+    const form = document.getElementById('signupForm');
+    const name = form.querySelector('input[type="text"]').value.trim();
+    const email = form.querySelector('input[type="email"]').value.trim();
+    const passwords = form.querySelectorAll('input[type="password"]');
+    const password = passwords[0].value;
+    const confirm = passwords[1].value;
+    const msg = document.getElementById('signupMessage'); msg.textContent='';
+    if(!name || !email || !password){ msg.textContent='Please fill all fields.'; return; }
+    if(password !== confirm){ msg.textContent='Passwords do not match.'; return; }
+    if(!email.includes('@')){ msg.textContent='Enter a valid email.'; return; }
+    const users = readUsers();
+    if(users.find(u=>u.email && u.email.toLowerCase()===email.toLowerCase())){ msg.textContent='User already exists. Please log in.'; return; }
+    const hashed = await sha256hex(password);
+    const user = { id: Date.now(), name, email, password: hashed };
+    users.push(user); saveUsers(users);
+    // redirect to login after signup
+    window.location.href = 'login.html';
+}
+(function applyDark(){ try{ const cur = JSON.parse(localStorage.getItem('greensteps_current')||'null'); const id = cur ? cur.id : 'demo'; const prefs = JSON.parse(localStorage.getItem('greensteps_settings_'+id)||'{}'); if(prefs.dark) document.documentElement.classList.add('dark-mode'); else document.documentElement.classList.remove('dark-mode'); }catch(e){} })();
+</script>

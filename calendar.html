@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GreenSteps - Calendar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style> @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap'); body{font-family:Poppins, sans-serif}</style>
+</head>
+<body class="bg-[#F8FBF8]">
+  <div class="min-h-screen flex">
+    <aside class="w-64 bg-[#1E5E34] text-white p-6">
+      <div class="flex items-center space-x-3 mb-8">
+        <i class="fa-solid fa-recycle text-2xl text-emerald-400"></i>
+        <a href="dashboard.html" class="font-bold text-xl tracking-wider">GREENSTEPS</a>
+      </div>
+      <nav class="space-y-2">
+        <a href="dashboard.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-chart-pie w-5 text-lg"></i> <span>Dashboard</span>
+        </a>
+        <a href="habits.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-repeat w-5 text-lg"></i> <span>My Habits</span>
+        </a>
+        <a href="goals.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-bullseye w-5 text-lg"></i> <span>Goals</span>
+        </a>
+        <a href="calendar.html" class="nav-link flex items-center space-x-3 bg-[#2D8A4E] text-white px-4 py-3 rounded-xl font-semibold transition-all shadow-sm">
+          <i class="fa-solid fa-calendar-days w-5 text-lg"></i> <span>Calendar</span>
+        </a>
+        <a href="ecoquiz.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-lightbulb w-5 text-lg"></i> <span>Eco Quiz</span>
+        </a>
+        <a href="progress.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-chart-line w-5 text-lg"></i> <span>Progress</span>
+        </a>
+        <a href="checklist.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-list-check w-5 text-lg"></i> <span>Checklist</span>
+        </a>
+        <a href="tips.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-quote-left w-5 text-lg"></i> <span>Tips</span>
+        </a>
+        <a href="profile.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-user w-5 text-lg"></i> <span>Profile</span>
+        </a>
+        <a href="settings.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+          <i class="fa-solid fa-gear w-5 text-lg"></i> <span>Settings</span>
+        </a>
+      </nav>
+      <div class="p-6">
+        <button id="logoutBtn" class="w-full flex items-center space-x-3 text-emerald-200 hover:text-white px-4 py-3 rounded-xl hover:bg-red-900/20 transition-all font-medium">
+          <i class="fa-solid fa-right-from-bracket text-lg"></i> <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="flex-1 p-8">
+      <header class="flex items-center justify-between mb-6">
+        <div>
+          <h1 class="text-2xl font-bold">Calendar</h1>
+          <p class="text-sm text-gray-500">View your habits and goal deadlines</p>
+        </div>
+        <div class="flex items-center space-x-4">
+          <div class="relative bg-gray-50 border border-gray-200 px-4 py-2 rounded-xl text-sm text-gray-600">May 2026</div>
+          <div><button id="newEventBtn" class="bg-[#2D8A4E] text-white px-4 py-2 rounded-lg">+ Event</button></div>
+        </div>
+      </header>
+
+      <div id="demoBanner" class="hidden w-full mt-2 mb-4 px-4 py-2 rounded-lg bg-yellow-50 border border-yellow-100 text-sm text-yellow-800">Viewing demo data — <a href="signup.html" class="underline font-semibold">Sign up</a> to save your own data.</div>
+
+      <div class="w-full">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center space-x-2">
+              <button id="prevMonth" class="px-3 py-1 rounded bg-gray-100">‹</button>
+              <div id="monthLabel" class="font-semibold">May 2026</div>
+              <button id="nextMonth" class="px-3 py-1 rounded bg-gray-100">›</button>
+            </div>
+            <div class="text-xs text-gray-500">Events shown from your habits & goals</div>
+          </div>
+
+          <div id="calendarGrid" class="grid grid-cols-7 gap-4">
+            <!-- days injected here -->
+          </div>
+
+          <!-- Date popover for add/view events -->
+          <div id="datePopover" class="hidden fixed z-50 w-80 bg-white rounded-lg shadow-lg border border-gray-100 p-4">
+            <div class="flex items-start justify-between mb-2">
+              <div>
+                <div id="popoverDate" class="font-semibold">2026-05-01</div>
+                <div id="popoverDay" class="text-xs text-gray-400">Saturday</div>
+              </div>
+              <button id="closePopover" class="text-gray-400 hover:text-gray-600">✕</button>
+            </div>
+            <div id="popoverEvents" class="space-y-2 mb-3 text-sm text-gray-700">
+              <!-- event items -->
+            </div>
+            <div class="flex space-x-2">
+              <input id="popoverTitle" class="flex-1 border rounded px-3 py-2 text-sm" placeholder="New event title">
+              <button id="popoverAdd" class="bg-[#2D8A4E] text-white px-3 py-2 rounded">Add</button>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <h4 class="font-semibold mb-2">Events</h4>
+            <ul id="eventsList" class="space-y-2 text-sm text-gray-700"></ul>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+<script>
+  function getCurrentUser(){
+    try{ const cur=JSON.parse(localStorage.getItem('greensteps_current')||'null'); if(cur){ window.__greensteps_demo=false; return cur;} window.__greensteps_demo=true; return {id:'demo',name:'Guest'}; }catch(e){ window.__greensteps_demo=true; return {id:'demo',name:'Guest'}; }
+  }
+  function userKey(base){ const u=getCurrentUser(); if(!u) return null; return base+'_'+(u.id||'demo'); }
+
+  function readHabits(){ const k=userKey('greensteps_habits'); return k? JSON.parse(localStorage.getItem(k)||'[]'):[] }
+  function readGoals(){ const k=userKey('greensteps_goals'); return k? JSON.parse(localStorage.getItem(k)||'[]'):[] }
+
+  // simple event model: seed some events from habits/goals when empty
+  function readEvents(){ const k=userKey('greensteps_events'); if(!k) return []; try{ return JSON.parse(localStorage.getItem(k)||'[]'); }catch(e){ return []; } }
+  function saveEvents(e){ const k=userKey('greensteps_events'); if(!k) return; localStorage.setItem(k, JSON.stringify(e)); }
+
+  function seedEventsIfEmpty(){ const ev=readEvents(); if(ev.length>0) return; const h=readHabits(); const g=readGoals(); const sample=[];
+    if(h.length>0) sample.push({id:1,title:'Habit: '+h[0].title, date: new Date().toISOString().slice(0,10)});
+    if(g.length>0) sample.push({id:2,title:'Goal Deadline: '+ (g[0].title||'Goal'), date: new Date(Date.now()+3*24*3600).toISOString().slice(0,10)});
+    if(sample.length===0){ sample.push({id:3,title:'Community Cleanup', date: new Date().toISOString().slice(0,10)}); }
+    saveEvents(sample);
+  }
+
+  // calendar rendering
+  let viewDate = new Date();
+  function startOfMonth(d){ return new Date(d.getFullYear(), d.getMonth(), 1); }
+  function renderCalendar(){
+    const grid = document.getElementById('calendarGrid'); grid.innerHTML='';
+    const monthStart = startOfMonth(viewDate);
+    const monthLabel = document.getElementById('monthLabel'); monthLabel.textContent = monthStart.toLocaleString(undefined,{month:'long', year:'numeric'});
+    const firstDayIdx = monthStart.getDay(); // 0..6 (Sun..Sat)
+    const daysInMonth = new Date(monthStart.getFullYear(), monthStart.getMonth()+1,0).getDate();
+    // fill blanks then days
+    for(let i=0;i<firstDayIdx;i++){ const el=document.createElement('div'); el.className='p-3 text-sm text-gray-400'; grid.appendChild(el); }
+    const events = readEvents();
+    for(let d=1; d<=daysInMonth; d++){
+      const iso = new Date(monthStart.getFullYear(), monthStart.getMonth(), d).toISOString().slice(0,10);
+      const dayEvents = events.filter(ev=>ev.date===iso);
+      const el = document.createElement('div'); el.className='p-3 border rounded-lg bg-gray-50 cursor-pointer hover:bg-gray-100';
+      el.setAttribute('data-date', iso);
+      el.innerHTML = `<div class='text-sm font-semibold'>${d}</div>` + (dayEvents.length? `<div class='mt-2 text-xs text-emerald-700'>${dayEvents.length} event(s)</div>`:'');
+      // click opens popover
+      el.addEventListener('click', (e)=>{ openDatePopover(iso, e); });
+      grid.appendChild(el);
+    }
+    renderEventsList();
+  }
+
+  function renderEventsList(){ const ul=document.getElementById('eventsList'); ul.innerHTML=''; const events=readEvents().sort((a,b)=>a.date.localeCompare(b.date)); events.forEach(ev=>{ const li=document.createElement('li'); li.className='p-2 rounded border bg-white flex justify-between items-center'; li.innerHTML = `<div><div class='font-semibold'>${escapeHtml(ev.title)}</div><div class='text-xs text-gray-400'>${ev.date}</div></div><div><button data-id='${ev.id}' class='delEvent text-red-500 text-sm'>Delete</button></div>`; ul.appendChild(li); }); document.querySelectorAll('.delEvent').forEach(b=>b.addEventListener('click', e=>{ const id=e.target.dataset.id; let ev=readEvents(); ev=ev.filter(x=>String(x.id)!==String(id)); saveEvents(ev); renderCalendar(); })); }
+
+  function escapeHtml(s){ return String(s||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+
+  // UI wiring
+  document.getElementById('prevMonth').addEventListener('click', ()=>{ viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth()-1,1); renderCalendar(); });
+  document.getElementById('nextMonth').addEventListener('click', ()=>{ viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth()+1,1); renderCalendar(); });
+  document.getElementById('newEventBtn').addEventListener('click', ()=>{
+    // open popover for today
+    openDatePopover(new Date().toISOString().slice(0,10));
+  });
+
+  // Popover logic
+  const pop = document.getElementById('datePopover');
+  const popDate = document.getElementById('popoverDate');
+  const popDay = document.getElementById('popoverDay');
+  const popEvents = document.getElementById('popoverEvents');
+  const popTitle = document.getElementById('popoverTitle');
+  const popAdd = document.getElementById('popoverAdd');
+  const popClose = document.getElementById('closePopover');
+
+  function openDatePopover(date, e){
+    const d = new Date(date);
+    popDate.textContent = date;
+    popDay.textContent = d.toLocaleString(undefined,{weekday:'long'});
+    renderPopoverEvents(date);
+    popTitle.value = '';
+    pop.classList.remove('hidden');
+    // position near click if event provided, else center
+    if(e && e.clientX){
+      const x = e.clientX; const y = e.clientY;
+      pop.style.left = (x+8) + 'px';
+      pop.style.top = (y+8) + 'px';
+      pop.style.position = 'fixed';
+    } else {
+      pop.style.left = '50%'; pop.style.top = '50%'; pop.style.transform = 'translate(-50%,-50%)'; pop.style.position='fixed';
+    }
+    // attach add handler
+    popAdd.onclick = ()=>{ const title = popTitle.value.trim(); if(!title) return alert('Enter title'); const ev=readEvents(); ev.push({ id: Date.now(), title, date}); saveEvents(ev); renderCalendar(); renderPopoverEvents(date); popTitle.value=''; };
+    popClose.onclick = closeDatePopover;
+  }
+
+  function renderPopoverEvents(date){ const ev=readEvents().filter(x=>x.date===date); popEvents.innerHTML=''; if(ev.length===0){ popEvents.innerHTML='<div class="text-xs text-gray-400">No events</div>'; return; } ev.forEach(e=>{ const div=document.createElement('div'); div.className='flex items-center justify-between p-2 rounded border'; div.innerHTML = `<div class="text-sm">${escapeHtml(e.title)}</div><div><button data-id="${e.id}" class="text-red-500 text-xs pop-del">Delete</button></div>`; popEvents.appendChild(div); }); document.querySelectorAll('.pop-del').forEach(b=>b.addEventListener('click', evh=>{ const id=evh.target.dataset.id; let all=readEvents(); all=all.filter(x=>String(x.id)!==String(id)); saveEvents(all); renderCalendar(); renderPopoverEvents(date); })); }
+
+  function closeDatePopover(){ pop.classList.add('hidden'); pop.style.transform=''; }
+
+  // close popover on outside click or Esc
+  document.addEventListener('click', (e)=>{ if(!pop.classList.contains('hidden')){ if(!pop.contains(e.target) && !e.target.closest('[data-date]')) closeDatePopover(); } });
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape'){ closeDatePopover(); } });
+
+  // seed and initial
+  seedEventsIfEmpty(); renderCalendar();
+  try{ if(window.__greensteps_demo){ document.getElementById('demoBanner').classList.remove('hidden'); } }catch(e){}
+  try{ const lb=document.getElementById('logoutBtn'); if(lb){ lb.addEventListener('click', ()=>{ localStorage.removeItem('greensteps_current'); window.location.href='login.html'; }); } }catch(e){}
+  // highlight active nav (same behavior as other pages)
+  (function(){ try{ const links=document.querySelectorAll('.nav-link'); const current=(location.pathname.split('/').pop()||'calendar.html').toLowerCase(); links.forEach(a=>{ const href=(a.getAttribute('href')||'').split('/').pop().toLowerCase(); if(href===current){ a.classList.add('bg-[#2D8A4E]','text-white','font-semibold'); } else { a.classList.remove('bg-[#2D8A4E]','text-white','font-semibold'); } }); }catch(e){} })();
+
+  // Apply saved settings (dark mode) with demo fallback
+  (function(){
+    try{
+      const k = userKey('greensteps_settings');
+      const prefs = JSON.parse(localStorage.getItem(k)||'{}');
+      if(prefs.dark) document.documentElement.classList.add('dark-mode'); else document.documentElement.classList.remove('dark-mode');
+      window.addEventListener('storage', (e)=>{ try{ if(e.key.indexOf('greensteps_settings_')!==0) return; const p = JSON.parse(localStorage.getItem(e.key)||'{}'); if(p.dark) document.documentElement.classList.add('dark-mode'); else document.documentElement.classList.remove('dark-mode'); }catch(err){} });
+    }catch(e){}
+  })();
+</script>
+</body>
+</html>

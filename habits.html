@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>GreenSteps - My Habits</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style> @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap'); body{font-family:Poppins, sans-serif}</style>
+    <style>
+      .dark-mode { background-color: #071024; color: #e6eef6; }
+      .dark-mode aside { background-color: #072018 !important; color: #cfe8d0; }
+      .dark-mode .bg-white { background-color: #071021 !important; border-color: #13303a !important; color: #d1d5db; }
+      .dark-mode .text-gray-500 { color: #9ca3af !important; }
+      .dark-mode .border-gray-100 { border-color: rgba(255,255,255,0.06) !important; }
+      /* Custom toggle styles so we can animate independently of :checked peer behavior */
+      .toggle { display:inline-block; width:40px; height:22px; background:#e5e7eb; border-radius:9999px; position:relative; transition:background .18s ease; }
+      .toggle .knob { position:absolute; left:3px; top:3px; width:16px; height:16px; background:white; border-radius:9999px; box-shadow:0 1px 2px rgba(0,0,0,0.08); transition:transform .18s ease; }
+      .toggle.on { background:#16a34a; }
+      .toggle.on .knob { transform: translateX(18px); }
+    </style>
+</head>
+<body class="bg-[#F8FBF8]">
+  <div class="min-h-screen flex">
+    <aside class="w-64 bg-[#1E5E34] text-white p-6">
+      <div class="flex items-center space-x-3 mb-8">
+        <i class="fa-solid fa-recycle text-2xl text-emerald-400"></i>
+        <a href="dashboard.html" class="font-bold text-xl tracking-wider">GREENSTEPS</a>
+      </div>
+        <nav class="space-y-2">
+            <a href="dashboard.html" class="nav-link flex items-center space-x-3 bg-[#2D8A4E] text-white px-4 py-3 rounded-xl font-semibold transition-all shadow-sm">
+              <i class="fa-solid fa-chart-pie w-5 text-lg"></i> <span>Dashboard</span>
+            </a>
+            <a href="habits.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+              <i class="fa-solid fa-repeat w-5 text-lg"></i> <span>My Habits</span>
+            </a>
+            <a href="goals.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+              <i class="fa-solid fa-bullseye w-5 text-lg"></i> <span>Goals</span>
+            </a>
+            <a href="calendar.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+              <i class="fa-solid fa-calendar-days w-5 text-lg"></i> <span>Calendar</span>
+            </a>
+            <a href="ecoquiz.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+              <i class="fa-solid fa-lightbulb w-5 text-lg"></i> <span>Eco Quiz</span>
+            </a>
+            <a href="progress.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+              <i class="fa-solid fa-chart-line w-5 text-lg"></i> <span>Progress</span>
+            </a>
+            <a href="checklist.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+              <i class="fa-solid fa-list-check w-5 text-lg"></i> <span>Checklist</span>
+            </a>
+            <a href="tips.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+              <i class="fa-solid fa-quote-left w-5 text-lg"></i> <span>Tips</span>
+            </a>
+            <a href="profile.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+              <i class="fa-solid fa-user w-5 text-lg"></i> <span>Profile</span>
+            </a>
+            <a href="settings.html" class="nav-link flex items-center space-x-3 text-emerald-100 hover:bg-[#236d3d] px-4 py-3 rounded-xl transition-all font-medium">
+              <i class="fa-solid fa-gear w-5 text-lg"></i> <span>Settings</span>
+            </a>
+            </nav>
+          <div class="p-6">
+            <button id="logoutBtn" class="w-full flex items-center space-x-3 text-emerald-200 hover:text-white px-4 py-3 rounded-xl hover:bg-red-900/20 transition-all font-medium">
+              <i class="fa-solid fa-right-from-bracket text-lg"></i> <span>Logout</span>
+            </button>
+          </div>
+        </aside>
+
+    <main class="flex-1 p-8">
+      <header class="flex items-center justify-between mb-6">
+        <div>
+          <h1 class="text-2xl font-bold">My Habits</h1>
+          <p class="text-sm text-gray-500">Track and manage your daily eco habits</p>
+        </div>
+        <div class="flex items-center space-x-4">
+          <div class="relative bg-gray-50 border border-gray-200 px-4 py-2 rounded-xl text-sm text-gray-600">May 24, 2026</div>
+          <div><button id="addHabitBtn" class="bg-[#2D8A4E] text-white px-4 py-2 rounded-lg">+ Add Habit</button></div>
+        </div>
+      </header>
+      <div id="demoBanner" class="hidden w-full mt-2 mb-4 px-4 py-2 rounded-lg bg-yellow-50 border border-yellow-100 text-sm text-yellow-800">Viewing demo data — <a href="signup.html" class="underline font-semibold">Sign up</a> to save your own data.</div>
+      <!-- logout button at bottom of aside -->
+      <div style="display:none"></div>
+
+      <!-- Stat cards removed per request -->
+
+      <section class="w-full">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-bold text-gray-800 text-lg">Today's Habits</h3>
+              <p class="text-xs text-gray-400">Track your daily eco habits</p>
+            </div>
+            <div>
+              <button id="saveHabit" class="bg-[#2D8A4E] text-white px-4 py-2 rounded">+ Add</button>
+            </div>
+          </div>
+
+          <div id="habitForm" class="hidden mb-4 p-4 bg-gray-50 rounded-lg border border-gray-100">
+            <div class="mb-2"><input id="habitTitle" class="w-full p-3 border rounded" placeholder="Habit title (e.g. Use reusable bottle)"></div>
+            <div class="mb-2"><textarea id="habitNotes" class="w-full p-3 border rounded" placeholder="Optional notes"></textarea></div>
+            <div class="flex space-x-2">
+              <button id="saveHabitConfirm" class="bg-[#2D8A4E] text-white px-4 py-2 rounded">Save</button>
+              <button id="cancelHabit" class="px-4 py-2 rounded border">Cancel</button>
+            </div>
+          </div>
+
+          <ul id="habitsList" class="space-y-3"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Simple localStorage-backed habits
+    function getCurrentUser(){
+      try{
+        const cur = JSON.parse(localStorage.getItem('greensteps_current')||'null');
+        if(cur){ window.__greensteps_demo = false; return cur; }
+        // no session -> demo mode
+        window.__greensteps_demo = true;
+        return { id: 'demo', name: 'Guest' };
+      }catch(e){ window.__greensteps_demo = true; return { id: 'demo', name: 'Guest' }; }
+    }
+    function userKey(base){ const u=getCurrentUser(); if(!u) return null; const id = (u.id||'demo'); return base + '_' + String(id); }
+    function readHabits(){ const key = userKey('greensteps_habits'); if(!key) return []; try{ return JSON.parse(localStorage.getItem(key)||'[]'); }catch(e){ return []; } }
+    function saveHabits(h){ const key = userKey('greensteps_habits'); if(!key) return; localStorage.setItem(key, JSON.stringify(h)); }
+
+    let __suppressHabitChange = false;
+    function renderHabits(){
+      const list = document.getElementById('habitsList'); list.innerHTML='';
+      const user = getCurrentUser();
+      if(!user) return;
+      document.title = `${user.name || user.email} — My Habits`;
+      const habits = readHabits();
+      if(habits.length===0) { list.innerHTML = '<li class="text-gray-500">No habits yet — click Add Habit.</li>'; return; }
+      habits.forEach(h=>{
+        const li = document.createElement('li'); li.className='bg-white p-4 rounded-lg shadow-sm flex items-center justify-between border border-gray-100';
+        li.innerHTML = `
+          <div class="flex items-center space-x-4 w-full">
+            <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center text-lg">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <div class="font-semibold text-gray-800">${escapeHtml(h.title)}</div>
+                <div class="text-xs text-gray-400">${h.count? escapeHtml(h.count): ''}</div>
+              </div>
+              <div class="text-xs text-gray-400 mt-1">${escapeHtml(h.notes||'')}</div>
+            </div>
+            <div class="flex items-center space-x-4">
+              <label class="inline-flex relative items-center cursor-pointer">
+                <input type="checkbox" data-id="${h.id}" class="habitToggle sr-only">
+                <span class="toggle" aria-hidden="true"><span class="knob"></span></span>
+              </label>
+            </div>
+          </div>
+        `;
+        list.appendChild(li);
+        // animate initial checked state so switches visibly slide into place
+        try{
+          const input = li.querySelector('.habitToggle');
+          const toggle = li.querySelector('.toggle');
+          if(input && toggle){
+            // start without the class then add it to animate
+            toggle.classList.remove('on');
+            if(h.done){
+              __suppressHabitChange = true;
+              // force reflow
+              void toggle.offsetWidth;
+              setTimeout(()=>{
+                toggle.classList.add('on');
+                input.checked = true;
+                setTimeout(()=>{ __suppressHabitChange = false; }, 220);
+              }, 40);
+            } else {
+              input.checked = false;
+              toggle.classList.remove('on');
+            }
+          }
+        }catch(e){}
+      });
+      // attach events
+      document.querySelectorAll('.habitToggle').forEach(ch=> ch.addEventListener('change', async e=>{
+        if(__suppressHabitChange) return; // ignore programmatic toggles during animation
+        const id = e.target.dataset.id; const input = e.target; const li = input.closest('li'); const toggle = li ? li.querySelector('.toggle') : null;
+        // reflect visual immediately
+        if(toggle){ if(input.checked) toggle.classList.add('on'); else toggle.classList.remove('on'); }
+        const habits = readHabits(); const idx = habits.findIndex(x=>String(x.id)===String(id)); if(idx>-1){ habits[idx].done = e.target.checked; saveHabits(habits); }
+      }));
+      document.querySelectorAll('.delHabit').forEach(btn=> btn.addEventListener('click', e=>{
+        const id = e.target.dataset.id; let habits = readHabits(); habits = habits.filter(x=>String(x.id)!==String(id)); saveHabits(habits); renderHabits();
+      }));
+    }
+
+    function escapeHtml(s){ return String(s||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+
+    // UI handlers
+    document.getElementById('addHabitBtn').addEventListener('click', ()=>{ document.getElementById('habitForm').classList.remove('hidden'); });
+    document.getElementById('cancelHabit').addEventListener('click', ()=>{ document.getElementById('habitForm').classList.add('hidden'); });
+    // both save buttons should add habit
+    document.getElementById('saveHabit').addEventListener('click', ()=> document.getElementById('habitForm').classList.remove('hidden'));
+    document.getElementById('saveHabitConfirm').addEventListener('click', ()=>{
+      const title = document.getElementById('habitTitle').value.trim(); const notes = document.getElementById('habitNotes').value.trim();
+      if(!title) return alert('Enter a habit title');
+      const habits = readHabits(); habits.push({ id: Date.now(), title, notes, done:false }); saveHabits(habits); document.getElementById('habitForm').classList.add('hidden'); document.getElementById('habitTitle').value=''; document.getElementById('habitNotes').value=''; renderHabits();
+    });
+
+    // dashboard cards removed — no card updates needed
+
+    // initial render
+    // seed demo data for new users so page isn't empty
+    (function seedIfEmpty(){
+      const user = getCurrentUser(); if(!user) return; const key = userKey('greensteps_habits'); if(!key) return;
+      const existing = readHabits();
+      if(existing.length===0){
+        const sample = [
+          { id: Date.now()+1, title: 'Used Reusable Bottle', notes: 'Reduce plastic waste', count: 12, done: true },
+          { id: Date.now()+2, title: 'Walked or Biked', notes: 'Reduce carbon footprint', count: 8, done: true },
+          { id: Date.now()+3, title: 'Recycled Waste', notes: 'Keep environment clean', count: 15, done: true },
+          { id: Date.now()+4, title: 'No Plastic Bag', notes: 'Say no to plastic', count: 3, done: false },
+          { id: Date.now()+5, title: 'Save Energy', notes: 'Turn off unused lights', count: 5, done: false }
+        ];
+        saveHabits(sample);
+      }
+      // show demo banner if demo mode
+      try{ if(window.__greensteps_demo){ document.getElementById('demoBanner').classList.remove('hidden'); } }catch(e){}
+    })();
+    renderHabits();
+    // highlight active nav
+    (function(){ try{ const links=document.querySelectorAll('.nav-link'); const current=(location.pathname.split('/').pop()||'habits.html').toLowerCase(); links.forEach(a=>{ const href=(a.getAttribute('href')||'').split('/').pop().toLowerCase(); if(href===current){ a.classList.add('bg-[#2D8A4E]','text-white','font-semibold'); } else { a.classList.remove('bg-[#2D8A4E]','text-white','font-semibold'); } }); }catch(e){} })();
+
+    // respond to storage changes from other tabs (re-render habits when key changes)
+    window.addEventListener('storage', (e)=>{
+      try{
+        if(!e.key) return;
+        if(e.key.indexOf('greensteps_habits_')===0 || e.key.indexOf('greensteps_settings_')===0){ renderHabits(); }
+      }catch(err){}
+    });
+
+    // logout wiring
+    try{ const lb = document.getElementById('logoutBtn'); if(lb){ lb.addEventListener('click', ()=>{ localStorage.removeItem('greensteps_current'); window.location.href='login.html'; }); } }catch(e){}
+    (function applyDark(){ try{ const cur = JSON.parse(localStorage.getItem('greensteps_current')||'null'); const id = cur ? cur.id : 'demo'; const prefs = JSON.parse(localStorage.getItem('greensteps_settings_'+id)||'{}'); if(prefs.dark) document.documentElement.classList.add('dark-mode'); else document.documentElement.classList.remove('dark-mode'); }catch(e){} })();
+  </script>
+</body>
+</html>
